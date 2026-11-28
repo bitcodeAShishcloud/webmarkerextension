@@ -1,5 +1,5 @@
 <h1 align="center">
-    <img src="https://raw.githubusercontent.com/bitcodeAShishcloud/webmarkerextension/master/public/brand/logo-horizontal.png" width="40%" alt="WebMarker Extensions" /><br>
+    <img src="https://raw.githubusercontent.com/bitcodeAShishcloud/webmarkerextension/master/public/brand/logo-readme.png" width="40%" alt="WebMarker Extensions" /><br>
 </h1>
 
 <div align="center">
