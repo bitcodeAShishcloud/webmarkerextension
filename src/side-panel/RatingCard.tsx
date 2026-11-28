@@ -1,4 +1,4 @@
-// The card that asks the user to rate Nanobrowser in the web store, right after a run finishes well in this panel, once
+// The card that asks the user to rate WebMarker Extensions in the web store, right after a run finishes well in this panel, once
 // they use it often (the rule is in src/store/rating.ts). Leave a rating opens the store's page in a new tab; Maybe
 // later closes it until a month later. A new run the user starts while it shows counts as Maybe later.
 import { useState } from 'react';
@@ -53,12 +53,12 @@ export function RatingCard() {
   return (
     <section
       aria-label={t('rating.title')}
-      className="flex flex-col gap-2.5 rounded-2xl border border-nb-border bg-nb-bg p-3.5 text-sm shadow-soft">
+      className="flex flex-col gap-2.5 rounded-2xl border border-wm-border bg-wm-bg p-3.5 text-sm shadow-soft">
       <div className="flex items-start gap-3">
         <LogoMark size={36} className="mt-0.5 rounded-lg" />
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="font-semibold text-nb-fg">{t('rating.title')}</h2>
-          <p className="leading-relaxed text-nb-muted">
+          <h2 className="font-semibold text-wm-fg">{t('rating.title')}</h2>
+          <p className="leading-relaxed text-wm-muted">
             {t('rating.body', { store: t(edge ? 'rating.store.edge' : 'rating.store.chrome') })}
           </p>
         </div>
@@ -66,13 +66,13 @@ export function RatingCard() {
       <div className="flex justify-end gap-2">
         <button
           type="button"
-          className="rounded-lg border border-nb-border bg-nb-bg px-3 py-1.5 text-xs font-medium text-nb-fg shadow-sm transition-colors hover:bg-nb-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nb-accent"
+          className="rounded-lg border border-wm-border bg-wm-bg px-3 py-1.5 text-xs font-medium text-wm-fg shadow-sm transition-colors hover:bg-wm-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wm-accent"
           onClick={() => answer('later')}>
           {t('rating.later')}
         </button>
         <button
           type="button"
-          className="rounded-lg bg-nb-accent px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-nb-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nb-accent"
+          className="rounded-lg bg-wm-accent px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-wm-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wm-accent"
           onClick={rate}>
           {t('rating.rate')}
         </button>

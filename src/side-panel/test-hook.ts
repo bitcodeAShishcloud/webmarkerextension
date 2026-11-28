@@ -5,7 +5,7 @@ export function installTestHook(tabId: number, target: 'panel' | 'options' = 'pa
   if (!import.meta.env.WXT_AUTORUN_URL) return;
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message?.nbTest !== target || (target === 'panel' && message.tabId !== tabId)) return;
-    const input = document.querySelector<HTMLTextAreaElement>('#nb-composer-input');
+    const input = document.querySelector<HTMLTextAreaElement>('#wm-composer-input');
     switch (message.op) {
       case 'type-send': {
         if (!input) return sendResponse({ ok: false, error: 'no composer' });
@@ -124,7 +124,7 @@ export function installTestHook(tabId: number, target: 'panel' | 'options' = 'pa
           live: document.querySelector('[aria-live]')?.textContent ?? null,
           mode: document.querySelector<HTMLElement>('button[data-label="Mode"]')?.dataset.value ?? null,
           composerHeight:
-            document.querySelector('#nb-composer-input')?.parentElement?.getBoundingClientRect().height ?? null,
+            document.querySelector('#wm-composer-input')?.parentElement?.getBoundingClientRect().height ?? null,
           tabChips: [...document.querySelectorAll<HTMLElement>('[data-role="tab-chips"] > li')].map(li => ({
             text: li.innerText,
             height: li.getBoundingClientRect().height,

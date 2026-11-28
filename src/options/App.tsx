@@ -52,7 +52,7 @@ export function App() {
     // After Claude in Chrome's settings: the brand's logo and "Settings" in the system's serif at the top left, the
     // sections as a plain list beside the cards with the open one on a filled pill, and the section's name only in
     // that list.
-    <div className="nb-field min-h-full">
+    <div className="wm-field min-h-full">
       <div className="mx-auto flex min-h-full max-w-6xl flex-col px-3 py-5 sm:px-6 sm:py-8">
         <header className="mb-6 sm:mb-10 sm:px-3">
           <h1 className="flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-xl font-normal leading-tight sm:text-[28px]">
@@ -72,14 +72,14 @@ export function App() {
                     href={websiteUrl('/docs', 'settings')}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-lg px-3 py-2.5 text-left text-[15px] text-nb-fg/80 transition-colors hover:bg-nb-surface/60 hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent">
+                    className="rounded-lg px-3 py-2.5 text-left text-[15px] text-wm-fg/80 transition-colors hover:bg-wm-surface/60 hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent">
                     {t('settings.nav.help')}
                   </a>
                 ) : null}
                 <button
                   type="button"
                   aria-current={s.id === section ? 'page' : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-left text-[15px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent ${s.id === section ? 'bg-nb-surface text-nb-fg' : 'text-nb-fg/80 hover:bg-nb-surface/60 hover:text-nb-fg'}`}
+                  className={`rounded-lg px-3 py-2.5 text-left text-[15px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent ${s.id === section ? 'bg-wm-surface text-wm-fg' : 'text-wm-fg/80 hover:bg-wm-surface/60 hover:text-wm-fg'}`}
                   onClick={() => go(s.id)}>
                   {t(s.label)}
                 </button>

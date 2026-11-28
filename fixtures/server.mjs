@@ -175,7 +175,7 @@ async function handle(req, res) {
   }
   // A file the page downloads: sent as an attachment, by GET or by a form's POST.
   if (path === '/download') {
-    const name = (url.searchParams.get('name') ?? 'nb-dl-report.txt').replace(/[^\w.-]/g, '_');
+    const name = (url.searchParams.get('name') ?? 'wm-dl-report.txt').replace(/[^\w.-]/g, '_');
     if (req.method === 'POST') await readBody(req);
     res.writeHead(200, {
       'content-type': 'text/plain; charset=utf-8',

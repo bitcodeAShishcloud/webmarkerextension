@@ -183,29 +183,29 @@ describe('the move', () => {
     const { data } = fakeLocal(old);
     await upgradeFromOldVersion();
 
-    const providers = data['nb.providers'] as ProviderConfig[];
+    const providers = data['wm.providers'] as ProviderConfig[];
     expect(providers.map(p => p.id)).toContain('anthropic');
-    expect(data['nb.keys']).toMatchObject({ anthropic: 'sk-ant-fake' });
-    expect(data['nb.settings']).toMatchObject({
+    expect(data['wm.keys']).toMatchObject({ anthropic: 'sk-ant-fake' });
+    expect(data['wm.settings']).toMatchObject({
       defaultModel: { providerId: 'anthropic', model: 'claude-opus-5-5' },
       reasoning: 'high',
     });
-    expect(Object.keys(data['nb.siteRules'] as object).sort()).toEqual([
+    expect(Object.keys(data['wm.siteRules'] as object).sort()).toEqual([
       'bank.example.com',
       'localhost:3000',
       'shop.example',
     ]);
-    expect(data['nb.upgrade']).toMatchObject({
+    expect(data['wm.upgrade']).toMatchObject({
       favorites: 5,
       blockedSites: 3,
       skippedSites: 2,
       allowList: true,
-      // The old "Help improve Nanobrowser" switch was off in the fixture.
+      // The old "Help improve WebMarker Extensions" switch was off in the fixture.
       analytics: false,
       dismissed: false,
     } satisfies Partial<UpgradeRecord>);
     // The release's What's new card opens with the move.
-    expect(data['nb.whatsNew']).toEqual({ version: '0.3', dismissed: false });
+    expect(data['wm.whatsNew']).toEqual({ version: '0.3', dismissed: false });
 
     const names = (await listShortcuts()).map(s => s.name).sort();
     expect(names).toEqual([
@@ -218,7 +218,7 @@ describe('the move', () => {
     ]);
 
     const left = Object.keys(data)
-      .filter(k => !k.startsWith('nb.'))
+      .filter(k => !k.startsWith('wm.'))
       .sort();
     expect(left).toEqual(['chat_agent_step_s1', 'chat_messages_s1', 'chat_messages_s2', 'chat_sessions_meta']);
   });
@@ -238,13 +238,13 @@ describe('the move', () => {
     await upgradeFromOldVersion();
 
     // The user changes everything the move wrote, deletes a moved shortcut and a provider, and closes the card.
-    const providers = (data['nb.providers'] as ProviderConfig[]).filter(p => p.id !== 'openai');
+    const providers = (data['wm.providers'] as ProviderConfig[]).filter(p => p.id !== 'openai');
     providers[0] = { ...providers[0], name: 'My Anthropic', models: [{ name: 'claude-haiku-4-5' }] };
-    data['nb.providers'] = providers;
-    data['nb.keys'] = { anthropic: 'sk-changed' };
-    data['nb.settings'] = { defaultModel: { providerId: 'anthropic', model: 'claude-haiku-4-5' }, reasoning: 'none' };
-    data['nb.siteRules'] = { 'bank.example.com': { rule: 'ask', setAt: 'later' } };
-    data['nb.upgrade'] = { ...(data['nb.upgrade'] as UpgradeRecord), dismissed: true };
+    data['wm.providers'] = providers;
+    data['wm.keys'] = { anthropic: 'sk-changed' };
+    data['wm.settings'] = { defaultModel: { providerId: 'anthropic', model: 'claude-haiku-4-5' }, reasoning: 'none' };
+    data['wm.siteRules'] = { 'bank.example.com': { rule: 'ask', setAt: 'later' } };
+    data['wm.upgrade'] = { ...(data['wm.upgrade'] as UpgradeRecord), dismissed: true };
     const edited = (await listShortcuts()).find(s => s.id === 'old-favorite-4')!;
     await saveShortcut({ ...edited, text: 'Changed.' });
     await deleteShortcut('old-favorite-5');
@@ -263,7 +263,7 @@ describe('the move', () => {
     expect(await listShortcuts()).toEqual(shortcuts);
   });
 
-  it('keeps the old "Help improve Nanobrowser" switch, which was on unless turned off', async () => {
+  it('keeps the old "Help improve WebMarker Extensions" switch, which was on unless turned off', async () => {
     for (const [setting, expected] of [
       [{ enabled: true, anonymousUserId: 'x' }, true],
       [undefined, true],
@@ -273,7 +273,7 @@ describe('the move', () => {
       if (setting === undefined) delete storage['analytics-settings'];
       const { data } = fakeLocal(storage);
       await upgradeFromOldVersion();
-      expect((data['nb.upgrade'] as UpgradeRecord).analytics).toBe(expected);
+      expect((data['wm.upgrade'] as UpgradeRecord).analytics).toBe(expected);
       expect(data).not.toHaveProperty('analytics-settings');
       await closeDb();
       globalThis.indexedDB = new IDBFactory();
@@ -284,16 +284,16 @@ describe('the move', () => {
     const mine: ProviderConfig = { id: 'mine', kind: 'openai', name: 'Mine', models: [{ name: 'gpt-6-luna' }] };
     const { data } = fakeLocal({
       ...old,
-      'nb.providers': [mine],
-      'nb.keys': { mine: 'sk-mine', anthropic: 'sk-newer' },
-      'nb.settings': { defaultModel: { providerId: 'mine', model: 'gpt-6-luna' } },
-      'nb.siteRules': { 'bank.example.com': { rule: 'ask', setAt: 'before' } },
+      'wm.providers': [mine],
+      'wm.keys': { mine: 'sk-mine', anthropic: 'sk-newer' },
+      'wm.settings': { defaultModel: { providerId: 'mine', model: 'gpt-6-luna' } },
+      'wm.siteRules': { 'bank.example.com': { rule: 'ask', setAt: 'before' } },
     });
     await upgradeFromOldVersion();
-    expect((data['nb.providers'] as ProviderConfig[])[0]).toEqual(mine);
-    expect(data['nb.keys']).toMatchObject({ mine: 'sk-mine', anthropic: 'sk-newer', openai: 'sk-fake-openai' });
-    expect(data['nb.settings']).toEqual({ defaultModel: { providerId: 'mine', model: 'gpt-6-luna' } });
-    expect((data['nb.siteRules'] as Record<string, unknown>)['bank.example.com']).toEqual({
+    expect((data['wm.providers'] as ProviderConfig[])[0]).toEqual(mine);
+    expect(data['wm.keys']).toMatchObject({ mine: 'sk-mine', anthropic: 'sk-newer', openai: 'sk-fake-openai' });
+    expect(data['wm.settings']).toEqual({ defaultModel: { providerId: 'mine', model: 'gpt-6-luna' } });
+    expect((data['wm.siteRules'] as Record<string, unknown>)['bank.example.com']).toEqual({
       rule: 'ask',
       setAt: 'before',
     });
@@ -303,7 +303,7 @@ describe('the move', () => {
     const { data, area } = fakeLocal(old);
     area.set.mockRejectedValueOnce(new Error('worker stopped'));
     await expect(upgradeFromOldVersion()).rejects.toThrow('worker stopped');
-    expect(data['nb.upgrade']).toBeUndefined();
+    expect(data['wm.upgrade']).toBeUndefined();
     expect(data['llm-api-keys']).toBeDefined();
 
     // The user edits and pins a moved shortcut before the next start.
@@ -315,7 +315,7 @@ describe('the move', () => {
     const after = (await listShortcuts()).find(s => s.id === 'old-favorite-4')!;
     expect(after).toMatchObject({ text: 'My own words.', pinned: true });
     expect((await listShortcuts()).length).toBe(6);
-    expect(data['nb.upgrade']).toBeDefined();
+    expect(data['wm.upgrade']).toBeDefined();
     expect(data['llm-api-keys']).toBeUndefined();
   });
 
@@ -328,16 +328,16 @@ describe('the move', () => {
       allowList: false,
       dismissed: true,
     };
-    const { data } = fakeLocal({ 'nb.upgrade': record, favorites: old.favorites, 'user-profile': {} });
+    const { data } = fakeLocal({ 'wm.upgrade': record, favorites: old.favorites, 'user-profile': {} });
     await upgradeFromOldVersion();
-    expect(data).toEqual({ 'nb.upgrade': record });
+    expect(data).toEqual({ 'wm.upgrade': record });
     expect(await listShortcuts()).toEqual([]);
   });
 
   it('does nothing on a fresh install', async () => {
-    const { data, area } = fakeLocal({ 'nb.settings': { onboarded: true } });
+    const { data, area } = fakeLocal({ 'wm.settings': { onboarded: true } });
     await upgradeFromOldVersion();
-    expect(data).toEqual({ 'nb.settings': { onboarded: true } });
+    expect(data).toEqual({ 'wm.settings': { onboarded: true } });
     expect(area.set).not.toHaveBeenCalled();
   });
 });

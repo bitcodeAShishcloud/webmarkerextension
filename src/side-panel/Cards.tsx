@@ -38,9 +38,9 @@ function Frame({
     tone === 'yours'
       ? 'border-amber-400 dark:border-amber-600'
       : tone === 'write'
-        ? 'border-nb-accent'
-        : 'border-nb-border';
-  const bar = tone === 'yours' ? 'bg-amber-400 dark:bg-amber-600' : tone === 'write' ? 'bg-nb-accent' : 'bg-nb-sky';
+        ? 'border-wm-accent'
+        : 'border-wm-border';
+  const bar = tone === 'yours' ? 'bg-amber-400 dark:bg-amber-600' : tone === 'write' ? 'bg-wm-accent' : 'bg-wm-sky';
   return (
     // The card answers keys only while it has focus, so it can be focused.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
@@ -49,7 +49,7 @@ function Frame({
       tabIndex={0}
       aria-label={title}
       onKeyDown={onKeyDown}
-      className={`flex flex-col gap-2 rounded-2xl border-2 ${border} bg-nb-bg p-3.5 text-sm shadow-pop focus:outline-none focus:ring-2 focus:ring-nb-accent/40`}>
+      className={`flex flex-col gap-2 rounded-2xl border-2 ${border} bg-wm-bg p-3.5 text-sm shadow-pop focus:outline-none focus:ring-2 focus:ring-wm-accent/40`}>
       <div className="flex items-center gap-2">
         <span aria-hidden className={`h-4 w-1 shrink-0 rounded-full ${bar}`} />
         <h2 className="font-semibold">{title}</h2>
@@ -60,7 +60,7 @@ function Frame({
 }
 
 function Line({ children, muted }: { children: ReactNode; muted?: boolean }) {
-  return <p className={muted ? 'text-xs text-nb-muted' : ''}>{children}</p>;
+  return <p className={muted ? 'text-xs text-wm-muted' : ''}>{children}</p>;
 }
 
 function Buttons({ children }: { children: ReactNode }) {
@@ -68,9 +68,9 @@ function Buttons({ children }: { children: ReactNode }) {
 }
 
 const btn = 'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors';
-const primary = `${btn} bg-nb-accent text-white shadow-sm hover:bg-nb-accent-strong`;
-const secondary = `${btn} border border-nb-border bg-nb-bg hover:bg-nb-surface`;
-const link = `${btn} text-nb-link underline`;
+const primary = `${btn} bg-wm-accent text-white shadow-sm hover:bg-wm-accent-strong`;
+const secondary = `${btn} border border-wm-border bg-wm-bg hover:bg-wm-surface`;
+const link = `${btn} text-wm-link underline`;
 
 const WRITE_TITLES: Record<string, MessageKey> = {
   submit: 'card.write.title.submit',
@@ -194,7 +194,7 @@ function InputCard({ prompt, answer }: { prompt: OpenPrompt; answer: (a: unknown
   const site = plain(d.site);
   return (
     <Frame title={t('card.input.title')} tone="agent">
-      <blockquote className="border-l-2 border-nb-sky pl-2">{plain(d.message)}</blockquote>
+      <blockquote className="border-l-2 border-wm-sky pl-2">{plain(d.message)}</blockquote>
       <Line muted>{t('card.onSite', { site: site || t('card.noSite') })}</Line>
       <Line muted>{t('card.input.noSecrets')}</Line>
       {held !== null && held === value ? (
@@ -216,7 +216,7 @@ function InputCard({ prompt, answer }: { prompt: OpenPrompt; answer: (a: unknown
           aria-label={t('card.input.answer')}
           value={value}
           onChange={e => setValue(e.target.value)}
-          className="min-w-0 flex-1 rounded-lg border border-nb-border bg-nb-bg px-2 py-1 text-sm focus:border-nb-accent focus:outline-none focus:ring-2 focus:ring-nb-accent/25"
+          className="min-w-0 flex-1 rounded-lg border border-wm-border bg-wm-bg px-2 py-1 text-sm focus:border-wm-accent focus:outline-none focus:ring-2 focus:ring-wm-accent/25"
         />
         <button type="submit" className={primary}>
           {t('composer.send')}
@@ -268,7 +268,7 @@ function SaveFileCard({ prompt, answer }: { prompt: OpenPrompt; answer: (a: unkn
       <Line>
         {plain(d.filename)} · {plain(d.mimeType)} · {Number(d.bytes).toLocaleString()} B
       </Line>
-      <pre className="max-h-32 overflow-auto whitespace-pre-wrap rounded-lg bg-nb-surface p-2 font-mono text-[11px]">
+      <pre className="max-h-32 overflow-auto whitespace-pre-wrap rounded-lg bg-wm-surface p-2 font-mono text-[11px]">
         {String(d.preview ?? '')}
       </pre>
       <Line muted>{t('card.save.where')}</Line>

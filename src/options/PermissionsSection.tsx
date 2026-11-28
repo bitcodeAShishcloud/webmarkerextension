@@ -62,7 +62,7 @@ export function PermissionsSection() {
             {RULES.map(([name, hint]) => (
               <Fragment key={name}>
                 <dt className="font-medium">{t(name)}</dt>
-                <dd className="text-nb-muted">{t(hint)}</dd>
+                <dd className="text-wm-muted">{t(hint)}</dd>
               </Fragment>
             ))}
           </dl>
@@ -71,7 +71,7 @@ export function PermissionsSection() {
         <div className="flex flex-col gap-4">
           {sites.length ? (
             <table className="w-full text-sm">
-              <thead className="text-left text-xs text-nb-muted">
+              <thead className="text-left text-xs text-wm-muted">
                 <tr>
                   <th className="pb-2 font-normal">{t('perm.site')}</th>
                   <th className="pb-2 font-normal">{t('perm.rule')}</th>
@@ -81,7 +81,7 @@ export function PermissionsSection() {
               </thead>
               <tbody>
                 {sites.map(([key, entry]) => (
-                  <tr key={key} className="border-t border-nb-border">
+                  <tr key={key} className="border-t border-wm-border">
                     <td className="py-2 font-mono">{key}</td>
                     <td className="py-2">
                       <Select
@@ -97,7 +97,7 @@ export function PermissionsSection() {
                     <td className="py-2 text-right">
                       <button
                         type="button"
-                        className="rounded-md p-1.5 text-nb-muted hover:bg-nb-surface hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent"
+                        className="rounded-md p-1.5 text-wm-muted hover:bg-wm-surface hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent"
                         aria-label={t('perm.removeSite', { site: key })}
                         title={t('perm.removeSite', { site: key })}
                         onClick={() =>

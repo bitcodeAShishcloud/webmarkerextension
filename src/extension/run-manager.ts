@@ -375,8 +375,8 @@ export class RunManager {
   async #watchdog(): Promise<void> {
     if (!globalThis.chrome?.alarms) return;
     const unfinished = this.#runs.size > 0 || (await listRuns()).some(r => UNFINISHED.has(r.status));
-    if (unfinished) await chrome.alarms.create('nb-watchdog', { periodInMinutes: 0.5 });
-    else await chrome.alarms.clear('nb-watchdog');
+    if (unfinished) await chrome.alarms.create('wm-watchdog', { periodInMinutes: 0.5 });
+    else await chrome.alarms.clear('wm-watchdog');
   }
 
   /** A card that was open when the worker stopped opens again; its answer continues the run. */
@@ -722,11 +722,11 @@ export class RunManager {
 
   /**
    * Settings → Data → Delete everything: every conversation as above, then the stores, the shortcuts, and the settings,
-   * models, keys and site rules, and whatever the old Nanobrowser left. The layer's own state is not the user's data and
+   * models, keys and site rules, and whatever the old WebMarker Extensions left. The layer's own state is not the user's data and
    * stays.
    */
   async deleteAll(): Promise<void> {
-    // A move from the old Nanobrowser that is still running would write its data back after the deletion.
+    // A move from the old WebMarker Extensions that is still running would write its data back after the deletion.
     await upgradeFromOldVersion().catch(() => undefined);
     // Analytics keeps the user's two switches through it, and clears its own keys.
     await deleteKeepingChoices(async () => {
@@ -737,10 +737,10 @@ export class RunManager {
       // would run the move again.
       await deleteOldChats();
       await chrome.storage.local.remove([
-        'nb.settings',
-        'nb.providers',
-        'nb.keys',
-        'nb.siteRules',
+        'wm.settings',
+        'wm.providers',
+        'wm.keys',
+        'wm.siteRules',
         UPGRADE_KEY,
         WHATS_NEW_KEY,
         RATING_KEY,
@@ -843,7 +843,7 @@ export class RunManager {
     }
     if (command.mode !== conversation.mode) await this.#setMode(conversationId, command.mode);
     const { files, warnings } = await this.#takeAttachments(conversationId, conversation, command.attachments);
-    // Quotes from "Ask Nanobrowser about this" go with the message, as page text.
+    // Quotes from "Ask WebMarker Extensions about this" go with the message, as page text.
     const quotes = command.context.flatMap(c =>
       c.kind === 'selection'
         ? [{ type: 'selection' as const, text: c.text.slice(0, 20_000), url: c.url, title: c.title }]
@@ -982,7 +982,7 @@ export class RunManager {
       this.journal.direct(connection.conversationId, connection.sink, { type: 'selection', ...s });
   }
 
-  /** "Ask Nanobrowser about this": the selection becomes a quote chip in the tab's panel. */
+  /** "Ask WebMarker Extensions about this": the selection becomes a quote chip in the tab's panel. */
   addSelection(tabId: number, selection: { text: string; url: string; title: string }): void {
     const open = [...this.connections].filter(c => c.tabId === tabId);
     if (!open.length) {

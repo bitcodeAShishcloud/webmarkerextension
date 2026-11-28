@@ -13,7 +13,7 @@ export function TabBar({ tabs, onUnshare }: { tabs: ScopeTab[]; onUnshare: (tabI
       {tabs.map(tab => (
         <li
           key={tab.tabId}
-          className="flex min-w-0 max-w-full items-center gap-1 rounded-full border border-nb-accent/15 bg-nb-surface px-2 py-0.5 text-xs">
+          className="flex min-w-0 max-w-full items-center gap-1 rounded-full border border-wm-accent/15 bg-wm-surface px-2 py-0.5 text-xs">
           {tab.favIconUrl && /^https?:/.test(tab.favIconUrl) ? (
             <img src={tab.favIconUrl} alt="" className="size-3 shrink-0" referrerPolicy="no-referrer" />
           ) : null}
@@ -23,7 +23,7 @@ export function TabBar({ tabs, onUnshare }: { tabs: ScopeTab[]; onUnshare: (tabI
           {tab.origin !== 'start' ? (
             <button
               type="button"
-              className="shrink-0 rounded-full p-0.5 text-nb-muted hover:bg-nb-bg hover:text-nb-fg"
+              className="shrink-0 rounded-full p-0.5 text-wm-muted hover:bg-wm-bg hover:text-wm-fg"
               aria-label={t('tabs.unshare', { title: plain(tab.title) })}
               onClick={() => onUnshare(tab.tabId)}>
               <CloseIcon size={11} />
@@ -61,8 +61,8 @@ export function TabPicker({
     <div
       role="listbox"
       aria-label={t('tabs.pick')}
-      className="max-h-48 overflow-y-auto rounded-xl border border-nb-border bg-nb-bg p-1 text-xs shadow-pop">
-      {shown.length === 0 ? <p className="p-2 text-nb-muted">{t('tabs.none')}</p> : null}
+      className="max-h-48 overflow-y-auto rounded-xl border border-wm-border bg-wm-bg p-1 text-xs shadow-pop">
+      {shown.length === 0 ? <p className="p-2 text-wm-muted">{t('tabs.none')}</p> : null}
       {shown.map(tab => (
         <button
           key={tab.id}
@@ -70,10 +70,10 @@ export function TabPicker({
           role="option"
           aria-selected={false}
           aria-label={`${plain(tab.title)} ${plain(new URL(tab.url!).host)}`}
-          className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-nb-surface"
+          className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-wm-surface"
           onClick={() => onPick({ tabId: tab.id!, title: tab.title ?? '' })}>
           <span className="truncate">{plain(tab.title)}</span>
-          <span className="truncate text-nb-muted">{plain(new URL(tab.url!).host)}</span>
+          <span className="truncate text-wm-muted">{plain(new URL(tab.url!).host)}</span>
         </button>
       ))}
     </div>

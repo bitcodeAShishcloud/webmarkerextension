@@ -1,4 +1,4 @@
-// Settings → Permissions → Microphone, after Claude in Chrome's: whether Nanobrowser may use the microphone for voice
+// Settings → Permissions → Microphone, after Claude in Chrome's: whether WebMarker Extensions may use the microphone for voice
 // input, with the way to allow it or to turn it off in Chrome.
 import { useEffect, useState } from 'react';
 import { Button } from '@src/ui/components';
@@ -16,7 +16,7 @@ function ChromeSettingsLink({ children }: { children: string }) {
   return (
     <button
       type="button"
-      className="text-nb-link underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent"
+      className="text-wm-link underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent"
       onClick={openChromeSettings}>
       {children}
     </button>

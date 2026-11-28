@@ -11,7 +11,7 @@ provides:
   - "Light UI palette with a pure white #FFFFFF canvas, #C15F3C terracotta accent and #B1ADA1 border/divider token"
   - "AA-safe terracotta text shades: links #A04529 (6.217:1 on white), accent-strong #A8492D (5.744:1), dark links #E0916E (6.779:1 on #111D32)"
   - "Coherent terracotta dark palette with the dark start-page glow emitted as #c15f3c40, preserving all non-accent dark tokens and color-scheme switching"
-  - "Token-only theme wiring: accent-color, ::selection, Tailwind mapping and every nb-* class pick up the new values with no config or class edit"
+  - "Token-only theme wiring: accent-color, ::selection, Tailwind mapping and every wm-* class pick up the new values with no config or class edit"
   - "Byte-identical brand assets, out-of-scope page glow, Tailwind/WXT config, package version 0.3.0 and unchanged code behaviour"
 affects: [04-agent-integration, future UI-theme work, future glow-recolour work]
 
@@ -25,9 +25,9 @@ actuals:
 tech-stack:
   added: []
   patterns:
-    - "Theme colours live only as --nb-* RGB triplets in src/ui/index.css; tailwind.config.ts maps token names, never values"
+    - "Theme colours live only as --wm-* RGB triplets in src/ui/index.css; tailwind.config.ts maps token names, never values"
     - "Exact brand accent #C15F3C is reserved for accents, focus rings and borders; text on white uses darker terracotta shades to meet WCAG AA"
-    - "Semantic --nb-auto stays amber in both themes; decorative assets and the separate page-glow feature are not brand tokens"
+    - "Semantic --wm-auto stays amber in both themes; decorative assets and the separate page-glow feature are not brand tokens"
 
 key-files:
   created:
@@ -39,10 +39,10 @@ key-files:
 
 key-decisions:
   - "D-19: light canvas is #FFFFFF and the brand accent is exactly #C15F3C, applied at the token level"
-  - "D-20: all blue-derived accent-family tokens were recoloured; links and accent-strong use darker terracotta shades so text meets WCAG AA on white, while #C15F3C stays for accents/focus/borders and --nb-auto stays amber"
+  - "D-20: all blue-derived accent-family tokens were recoloured; links and accent-strong use darker terracotta shades so text meets WCAG AA on white, while #C15F3C stays for accents/focus/borders and --wm-auto stays amber"
   - "D-21: dark mode keeps its eight non-accent tokens, both color-scheme declarations and its gradient structure; only accent-family tokens become terracotta"
   - "D-22: all five logo/brand assets and the out-of-scope blue page glow in src/extension/border.ts stay byte-identical"
-  - "D-23: #B1ADA1 is used only on the light --nb-border token, never for text or surfaces"
+  - "D-23: #B1ADA1 is used only on the light --wm-border token, never for text or surfaces"
 
 patterns-established:
   - "Token-only recolouring: change values in src/ui/index.css, rebuild with wxt, never hand-edit dist/** or change tailwind.config.ts"
@@ -94,10 +94,10 @@ status: complete
 ## Accomplishments
 
 - Light `:root` now declares canvas `255 255 255`, border `177 173 161`, accent `193 95 60`, accent-strong `168 73 45`, link `160 69 41`, sky `217 136 100` and shadow `120 60 40`; `accent-color`, `::selection` and `color-scheme: light` remain token-driven.
-- Dark `.dark` now declares accent `193 95 60`, accent-strong/link `224 145 110` and sky `217 131 96`; its other eight tokens, `color-scheme: dark`, `.dark .nb-wave` and `.dark .nb-field` gradients are untouched.
+- Dark `.dark` now declares accent `193 95 60`, accent-strong/link `224 145 110` and sky `217 131 96`; its other eight tokens, `color-scheme: dark`, `.dark .wm-wave` and `.dark .wm-field` gradients are untouched.
 - The dark start-page radial glow changed from `rgb(0 115 220 / 0.25)` to `rgb(193 95 60 / 0.25)` and is emitted as `#c15f3c40` in the built CSS.
 - Every old brand-blue literal is gone from UI source and built CSS; two stale colour comments in `Welcome.tsx` and `History.tsx` now describe terracotta while their JSX and class names stay unchanged.
-- Five brand assets, `tailwind.config.ts`, `wxt.config.ts`, `src/extension/border.ts`, `package.json` version 0.3.0 and every `nb-*` identifier are byte-identical to HEAD. No dependency, rename, behaviour change or generated-output hand-edit.
+- Five brand assets, `tailwind.config.ts`, `wxt.config.ts`, `src/extension/border.ts`, `package.json` version 0.3.0 and every `wm-*` identifier are byte-identical to HEAD. No dependency, rename, behaviour change or generated-output hand-edit.
 - Full suite passes: type-check, lint, 823 passing tests (4 pre-existing skips), build and zip producing `dist-zip/webmarker-extensions-0.3.0.zip`.
 
 ## Task Commits
@@ -112,7 +112,7 @@ Each task was committed atomically:
 
 ## Files Created/Modified
 
-- `src/ui/index.css` — exact light/dark `--nb-*` triplets, terracotta dark glow gradient and truthful comments; accent-color and `::selection` still follow tokens.
+- `src/ui/index.css` — exact light/dark `--wm-*` triplets, terracotta dark glow gradient and truthful comments; accent-color and `::selection` still follow tokens.
 - `src/options/Welcome.tsx` — the step-pill comment now describes a soft terracotta ring and terracotta text; class names unchanged.
 - `src/side-panel/History.tsx` — the status comment now describes the running state as terracotta; class names and JSX unchanged.
 - `.planning/phases/04-agent-integration/04-05-SUMMARY.md` — this summary.
@@ -120,8 +120,8 @@ Each task was committed atomically:
 ## Decisions Made
 
 - Kept the exact brand accent `#C15F3C` for accents, focus rings and borders; used `#A04529` for links and `#A8492D` for accent-strong because `#C15F3C` alone measures 4.226:1 on white, below AA — per D-20.
-- Kept dark `--nb-shadow: 0 8 24` (`#000818`) because it is a neutral near-black shadow, not a brand accent, and D-21 requires retaining the dark palette structure.
-- Left the light `.nb-start` pale wash and decorative wave assets unchanged (D-22), recolouring only the dark glow literal.
+- Kept dark `--wm-shadow: 0 8 24` (`#000818`) because it is a neutral near-black shadow, not a brand accent, and D-21 requires retaining the dark palette structure.
+- Left the light `.wm-start` pale wash and decorative wave assets unchanged (D-22), recolouring only the dark glow literal.
 - Left `src/extension/border.ts` blue page glow untouched and byte-identical: it is asserted by `edgeBlue()` in `src/background/checks/page-border.ts` and simulated by a fixture, so recolouring it would require check/fixture edits and a behaviour change (T-04-22, accepted).
 
 ## Deviations from Plan

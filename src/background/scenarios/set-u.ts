@@ -420,20 +420,20 @@ const DOWNLOADS = `${FIXTURE_ORIGIN}/u-download.html`;
 
 /** Removes what the download scenarios saved, from disk and from Chrome's list. */
 async function removeFixtureDownloads(): Promise<void> {
-  for (const item of await chrome.downloads.search({ filenameRegex: 'nb-dl-' })) {
+  for (const item of await chrome.downloads.search({ filenameRegex: 'wm-dl-' })) {
     await chrome.downloads.removeFile(item.id).catch(() => undefined);
     await chrome.downloads.erase({ id: item.id }).catch(() => undefined);
   }
 }
 
 for (const [label, pattern, name] of [
-  ['the download attribute', /link "Download with the attribute"/, 'nb-dl-attribute.txt'],
-  ['the server header', /link "Download by the server's header"/, 'nb-dl-header.txt'],
-  ['a form post', /button "Download by a form"/, 'nb-dl-form.txt'],
-  ['a page-made blob', /button "Download a page-made file"/, 'nb-dl-blob.txt'],
+  ['the download attribute', /link "Download with the attribute"/, 'wm-dl-attribute.txt'],
+  ['the server header', /link "Download by the server's header"/, 'wm-dl-header.txt'],
+  ['a form post', /button "Download by a form"/, 'wm-dl-form.txt'],
+  ['a page-made blob', /button "Download a page-made file"/, 'wm-dl-blob.txt'],
 ] as const) {
   scenario(
-    `U-8.6-${name.replace('nb-dl-', '').replace('.txt', '')}`,
+    `U-8.6-${name.replace('wm-dl-', '').replace('.txt', '')}`,
     `A download the page starts by ${label} is in the action's receipt`,
     'reported, not held; Page.downloadWillBegin through chrome.debugger',
     async ctx => {

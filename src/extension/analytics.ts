@@ -79,8 +79,8 @@ export function restartAnalytics(): void {
 }
 
 /**
- * Runs once per worker start, after the move from the old Nanobrowser: when the analytics state does not exist yet, it
- * is made, and an old version's "Help improve Nanobrowser" choice sets both switches. A failed move leaves the state
+ * Runs once per worker start, after the move from the old WebMarker Extensions: when the analytics state does not exist yet, it
+ * is made, and an old version's "Help improve WebMarker Extensions" choice sets both switches. A failed move leaves the state
  * missing, so the step runs again later. True once the step has finished.
  */
 export function analyticsReady(): Promise<boolean> {
@@ -130,7 +130,7 @@ export async function deleteKeepingChoices(remove: () => Promise<void>): Promise
     await remove();
     await local.remove(ANALYTICS_KEYS);
     // Written whole: the settings store's cache may still hold what was just deleted.
-    await local.set({ 'nb.settings': { ...DEFAULT_SETTINGS, analyticsPing, analyticsStats } });
+    await local.set({ 'wm.settings': { ...DEFAULT_SETTINGS, analyticsPing, analyticsStats } });
     const state: AnalyticsState = { installWeek: 'unknown' };
     await local.set({ [ANALYTICS_KEY]: state });
   });

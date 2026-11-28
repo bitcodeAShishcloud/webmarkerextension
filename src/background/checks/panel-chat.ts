@@ -17,10 +17,10 @@ export const FIXTURE_PROVIDER = {
 /** The fixture model as the default, and Ask as the default mode, which a check that chose Auto may have left. */
 export async function seedFixtureModel(): Promise<void> {
   await fetch(`${FIXTURES}/__llm/reset`, { method: 'POST' });
-  const stored = (await chrome.storage.local.get('nb.settings'))['nb.settings'] ?? {};
+  const stored = (await chrome.storage.local.get('wm.settings'))['wm.settings'] ?? {};
   await chrome.storage.local.set({
-    'nb.providers': [FIXTURE_PROVIDER],
-    'nb.settings': { ...stored, defaultMode: 'ask', defaultModel: { providerId: 'fixture', model: 'fixture-model' } },
+    'wm.providers': [FIXTURE_PROVIDER],
+    'wm.settings': { ...stored, defaultMode: 'ask', defaultModel: { providerId: 'fixture', model: 'fixture-model' } },
   });
 }
 

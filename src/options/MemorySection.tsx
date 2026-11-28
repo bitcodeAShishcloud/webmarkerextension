@@ -32,7 +32,7 @@ function CustomInstructions() {
         value={value}
         rows={6}
         maxLength={CUSTOM_INSTRUCTIONS_MAX}
-        className="rounded-lg border border-nb-border bg-nb-bg px-3 py-2 text-[15px] leading-relaxed focus:border-nb-accent focus:outline-none focus:ring-2 focus:ring-nb-accent/25"
+        className="rounded-lg border border-wm-border bg-wm-bg px-3 py-2 text-[15px] leading-relaxed focus:border-wm-accent focus:outline-none focus:ring-2 focus:ring-wm-accent/25"
         onChange={e => {
           const text = e.target.value;
           setDraft(text);
@@ -42,7 +42,7 @@ function CustomInstructions() {
         }}
         onBlur={() => draft !== null && draft !== settings.customInstructions && save(draft)}
       />
-      <p className="text-sm text-nb-muted">
+      <p className="text-sm text-wm-muted">
         {t('agent.instructionsCount', {
           count: value.length.toLocaleString(),
           max: CUSTOM_INSTRUCTIONS_MAX.toLocaleString(),

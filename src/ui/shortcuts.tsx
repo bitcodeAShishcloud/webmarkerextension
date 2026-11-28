@@ -68,8 +68,8 @@ export function ShortcutEditor({
       }}>
       <Field label={t('shortcut.name')} hint={t('shortcut.nameHint', { name: draft.name || 'name' })}>
         {/* The "/" is drawn before the field and is not part of the name, so a typed or pasted one is dropped. */}
-        <div className="flex items-center rounded-lg border border-nb-border bg-nb-bg focus-within:border-nb-accent focus-within:ring-2 focus-within:ring-nb-accent/25">
-          <span aria-hidden className="select-none pl-2.5 font-mono text-sm text-nb-muted">
+        <div className="flex items-center rounded-lg border border-wm-border bg-wm-bg focus-within:border-wm-accent focus-within:ring-2 focus-within:ring-wm-accent/25">
+          <span aria-hidden className="select-none pl-2.5 font-mono text-sm text-wm-muted">
             /
           </span>
           <input
@@ -94,7 +94,7 @@ export function ShortcutEditor({
           aria-label={t('shortcut.text')}
           value={draft.text}
           rows={5}
-          className="rounded-lg border border-nb-border bg-nb-bg px-2.5 py-1.5 text-sm focus:border-nb-accent focus:outline-none focus:ring-2 focus:ring-nb-accent/25"
+          className="rounded-lg border border-wm-border bg-wm-bg px-2.5 py-1.5 text-sm focus:border-wm-accent focus:outline-none focus:ring-2 focus:ring-wm-accent/25"
           onChange={e => set({ text: e.target.value })}
         />
       </Field>

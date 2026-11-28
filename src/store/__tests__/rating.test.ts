@@ -92,7 +92,7 @@ describe('the rating ask', () => {
 
   it("opens Edge's store in Edge and the Chrome Web Store elsewhere", () => {
     const chrome = 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36';
-    expect(ratingUrl(chrome)).toContain('chromewebstore.google.com/detail/nanobrowser-ai-web-agent/');
+    expect(ratingUrl(chrome)).toContain('chromewebstore.google.com/detail/webmarker-ai-web-agent/');
     expect(ratingUrl(`${chrome} Edg/141.0.0.0`)).toContain('microsoftedge.microsoft.com/addons/detail/');
   });
 });

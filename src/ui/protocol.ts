@@ -11,7 +11,7 @@ import type {
   Usage,
 } from '@src/store/types';
 
-export const PANEL_PORT_NAME = 'nb-panel';
+export const PANEL_PORT_NAME = 'wm-panel';
 
 export interface AttachmentRef {
   id: string;
@@ -233,4 +233,4 @@ export type PanelEvent = PanelEventBody & { seq: number; conversationId: string 
  * Settings → Data deletes everything through the worker, which stops running tasks first:
  * `{ type: DATA_REQUEST, op: 'delete-all' }`, answered with `{ ok: true }`.
  */
-export const DATA_REQUEST = 'nb.data';
+export const DATA_REQUEST = 'wm.data';

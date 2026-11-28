@@ -15,11 +15,11 @@ export function SettingsCard({
   className?: string;
 }) {
   return (
-    <section className="rounded-xl border border-nb-border bg-nb-bg p-5 sm:px-8 sm:py-7">
+    <section className="rounded-xl border border-wm-border bg-wm-bg p-5 sm:px-8 sm:py-7">
       {title ? (
         <div className={`flex flex-col gap-1.5 ${children ? 'mb-6' : ''}`}>
           <h3 className="text-xl font-semibold">{title}</h3>
-          {description ? <p className="text-[15px] leading-relaxed text-nb-muted">{description}</p> : null}
+          {description ? <p className="text-[15px] leading-relaxed text-wm-muted">{description}</p> : null}
         </div>
       ) : null}
       {children ? <div className={className}>{children}</div> : null}
@@ -59,7 +59,7 @@ export function SettingsRow({
             {label}
           </span>
           {description ? (
-            <span id={`${id}-description`} className="text-sm leading-relaxed text-nb-muted">
+            <span id={`${id}-description`} className="text-sm leading-relaxed text-wm-muted">
               {description}
             </span>
           ) : null}

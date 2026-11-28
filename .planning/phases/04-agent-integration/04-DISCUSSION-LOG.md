@@ -36,10 +36,10 @@
 | Option | Description | Selected |
 |--------|-------------|----------|
 | Visible + docs + package | Product text, docs, manifest/package metadata; internal IDs untouched | ✓ |
-| Everything including internal IDs | Also `nb.*` keys, `nb-*` classes, ports, filenames | |
+| Everything including internal IDs | Also `nb.*` keys, `wm-*` classes, ports, filenames | |
 | UI text only | Only in-extension strings | |
 
-**User's choice:** Visible + docs + package. Internal identifiers (`nb.*`, `nb-*`, `nb-panel`, filenames/folders) deliberately stay unchanged to protect stored user data.
+**User's choice:** Visible + docs + package. Internal identifiers (`nb.*`, `wm-*`, `wm-panel`, filenames/folders) deliberately stay unchanged to protect stored user data.
 
 ## External Links
 
@@ -57,7 +57,7 @@
 |--------|-------------|----------|
 | Replace with GitHub URL | `websiteUrl` points at fork, label shows the GitHub path | ✓ |
 | Remove website row | About keeps only version, licence, licences | |
-| Keep nanobrowser.ai | Change only the label | |
+| Keep webmarker.ai | Change only the label | |
 
 **User's choice:** Replace with GitHub URL.
 
@@ -65,10 +65,10 @@
 
 | Option | Description | Selected |
 |--------|-------------|----------|
-| Keep "Nanobrowser" | Fixtures simulate upgrading from the old version | ✓ |
+| Keep "WebMarker Extensions" | Fixtures simulate upgrading from the old version | ✓ |
 | Rename fixtures too | Change name in fixture JSON as well | |
 
-**User's choice:** Keep "Nanobrowser" in fixtures.
+**User's choice:** Keep "WebMarker Extensions" in fixtures.
 
 ## Social / Web Store Links
 
@@ -162,7 +162,7 @@
 - Exact kebab-case package name and zip filename.
 - No version bump as part of the rebrand.
 - Whether product-mentioning source comments are updated for consistency.
-- Wording of the note explaining why upgrade fixtures retain "Nanobrowser".
+- Wording of the note explaining why upgrade fixtures retain "WebMarker Extensions".
 - Exact crop/padding and background treatment for the W-mark icons.
 - Image tooling used to derive assets — ask before adding a dependency.
 

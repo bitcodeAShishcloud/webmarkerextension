@@ -11,7 +11,7 @@ requires:
 provides:
   - "Warm-gray #B1ADA1 canvas, page and surface tokens in both themes with dark #0F1B2D text and light color-scheme"
   - "WCAG-AA derived muted/link/border shades against #B1ADA1, with accent restricted to fills/focus"
-  - "Four accent-as-text consumers switched to AA-safe text-nb-link with no behaviour change"
+  - "Four accent-as-text consumers switched to AA-safe text-wm-link with no behaviour change"
 affects: [ui, settings-ui, side-panel, theme, future-theme-work]
 
 # Actuals (#2632) — pairs with the plan's estimate (tokens: 42000) on the same chars/4 scale.
@@ -28,8 +28,8 @@ plan_head_after: d7f211733928e11831627f4368d15666441a493b
 tech-stack:
   added: []
   patterns:
-    - "Token values change in src/ui/index.css only; Tailwind token(name) mapping keeps nb-* class names stable"
-    - "Colour-only class swaps (text-nb-accent → text-nb-link) leave conditions, handlers and hrefs untouched"
+    - "Token values change in src/ui/index.css only; Tailwind token(name) mapping keeps wm-* class names stable"
+    - "Colour-only class swaps (text-wm-accent → text-wm-link) leave conditions, handlers and hrefs untouched"
     - "Generated output is rebuilt with the Node 24 WXT binary, never hand-edited"
 
 key-files:
@@ -43,15 +43,15 @@ key-files:
     - src/side-panel/ModelMenu.tsx
 
 key-decisions:
-  - "D-30: both :root and .dark resolve --nb-canvas/--nb-bg/--nb-surface to 177 173 161 (#B1ADA1); --nb-fg stays #0F1B2D and color-scheme stays light in both themes"
+  - "D-30: both :root and .dark resolve --wm-canvas/--wm-bg/--wm-surface to 177 173 161 (#B1ADA1); --wm-fg stays #0F1B2D and color-scheme stays light in both themes"
   - "D-31: muted 68 62 56 (#443E38, 4.700:1), link 110 46 23 (#6E2E17, 4.531:1) and border 95 91 83 (#5F5B53, 3.012:1) are derived against the new canvas; accent #C15F3C stays fills/focus only because it is 1.884:1 as text"
-  - "D-31: dark --nb-accent-strong unified to #A8492D (5.744:1 against white) so it only ever sits behind text-white; --nb-auto amber, --nb-sky and --nb-shadow keep their HEAD values"
-  - "D-32: the five background rules remain byte-exact background: rgb(var(--nb-canvas)); and merely resolve to the new warm-gray token; brand image files are byte-identical and dereferenced"
+  - "D-31: dark --wm-accent-strong unified to #A8492D (5.744:1 against white) so it only ever sits behind text-white; --wm-auto amber, --wm-sky and --wm-shadow keep their HEAD values"
+  - "D-32: the five background rules remain byte-exact background: rgb(var(--wm-canvas)); and merely resolve to the new warm-gray token; brand image files are byte-identical and dereferenced"
   - "Executed on master per the project's branching_strategy: none and the established 04-01..04-06 commit convention; no state or roadmap file was updated by this executor"
 
 patterns-established:
   - "Warm-gray surface tokens are the single source of truth for every background; consumer classes need no edit"
-  - "AA text on the warm canvas uses text-nb-link, never text-nb-accent or text-nb-accent-strong"
+  - "AA text on the warm canvas uses text-wm-link, never text-wm-accent or text-wm-accent-strong"
 
 requirements-completed: []
 
@@ -71,7 +71,7 @@ coverage:
         status: pass
     human_judgment: false
   - id: D3
-    description: "Five canvas-based background rules clean of image/gradient literals, four accent-as-text consumers on text-nb-link, brand assets byte-identical"
+    description: "Five canvas-based background rules clean of image/gradient literals, four accent-as-text consumers on text-wm-link, brand assets byte-identical"
     verification:
       - kind: other
         ref: "python warmgray_background_gate.py and python audit_gate.py (823 passed, byte-identity, scope and ROADMAP assertions)"
@@ -98,10 +98,10 @@ status: complete
 
 ## Accomplishments
 
-- `:root` and `.dark` now declare `--nb-canvas`, `--nb-bg` and `--nb-surface` as `177 173 161` (#B1ADA1), with `--nb-fg` unchanged at #0F1B2D (7.705:1) and `color-scheme: light` in both themes; the header brandbook comment describes the warm-gray canvas.
-- Derived `--nb-muted` #443E38 (4.700:1), `--nb-link` #6E2E17 (4.531:1) and `--nb-border` #5F5B53 (3.012:1) in both themes; unified dark `--nb-accent-strong` to #A8492D, kept `--nb-accent` #C15F3C for fills/focus only (1.884:1 as text) and left amber/sky/shadow untouched.
-- Kept all five `.nb-wave` / `.nb-start` / `.nb-field` rules byte-exact as `background: rgb(var(--nb-canvas));` and rewrote only the three stale white-field comments; no image, blue/navy hex or gradient survives in source or built CSS.
-- Swapped the three selected-item `CheckIcon` colour classes and the privacy-policy link from `text-nb-accent` to `text-nb-link`; zero accent-as-text classes remain in `src/**` or `entrypoints/**`, with conditions, handlers, sizes, href, target and rel unchanged.
+- `:root` and `.dark` now declare `--wm-canvas`, `--wm-bg` and `--wm-surface` as `177 173 161` (#B1ADA1), with `--wm-fg` unchanged at #0F1B2D (7.705:1) and `color-scheme: light` in both themes; the header brandbook comment describes the warm-gray canvas.
+- Derived `--wm-muted` #443E38 (4.700:1), `--wm-link` #6E2E17 (4.531:1) and `--wm-border` #5F5B53 (3.012:1) in both themes; unified dark `--wm-accent-strong` to #A8492D, kept `--wm-accent` #C15F3C for fills/focus only (1.884:1 as text) and left amber/sky/shadow untouched.
+- Kept all five `.wm-wave` / `.wm-start` / `.wm-field` rules byte-exact as `background: rgb(var(--wm-canvas));` and rewrote only the three stale white-field comments; no image, blue/navy hex or gradient survives in source or built CSS.
+- Swapped the three selected-item `CheckIcon` colour classes and the privacy-policy link from `text-wm-accent` to `text-wm-link`; zero accent-as-text classes remain in `src/**` or `entrypoints/**`, with conditions, handlers, sizes, href, target and rel unchanged.
 - Proved the result end to end in source and rebuilt CSS: type-check, lint, 823 tests, build and zip pass, the five brand assets plus `tailwind.config.ts` and `wxt.config.ts` are byte-identical, version stays 0.3.0, and the full `AUDIT_GATE_OK` guardrail sweep passes.
 
 ## Task Commits
@@ -117,10 +117,10 @@ Each implementation task was committed atomically:
 ## Files Created/Modified
 
 - `src/ui/index.css` — exact warm-gray triplets in both token blocks, refreshed brandbook/canvas comments, five unchanged canvas-resolving background rules.
-- `src/options/ProvidersSection.tsx` — selected-provider CheckIcon uses `text-nb-link`.
-- `src/ui/mode-menu.tsx` — selected-mode CheckIcon uses `text-nb-link`.
-- `src/side-panel/ModelMenu.tsx` — selected-model CheckIcon uses `text-nb-link`.
-- `src/options/PrivacyCard.tsx` — privacy-policy link uses `text-nb-link`.
+- `src/options/ProvidersSection.tsx` — selected-provider CheckIcon uses `text-wm-link`.
+- `src/ui/mode-menu.tsx` — selected-mode CheckIcon uses `text-wm-link`.
+- `src/side-panel/ModelMenu.tsx` — selected-model CheckIcon uses `text-wm-link`.
+- `src/options/PrivacyCard.tsx` — privacy-policy link uses `text-wm-link`.
 - `.planning/phases/04-agent-integration/04-07-SUMMARY.md` — this execution record.
 
 ## Decisions Made

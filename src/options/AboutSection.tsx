@@ -11,10 +11,10 @@ export function AboutSection() {
       <h2 className="sr-only">{t('settings.nav.about')}</h2>
       <SettingsCard title="WebMarker Extensions" className="flex flex-col gap-1">
         <p className="text-sm">{t('about.version', { version: manifest.version })}</p>
-        <p className="text-sm text-nb-muted">{t('about.license', { license: 'Apache-2.0' })}</p>
+        <p className="text-sm text-wm-muted">{t('about.license', { license: 'Apache-2.0' })}</p>
         <p className="text-sm">
           {t('about.website')}{' '}
-          <a className="text-nb-link underline" href={websiteUrl('/', 'about')} target="_blank" rel="noreferrer">
+          <a className="text-wm-link underline" href={websiteUrl('/', 'about')} target="_blank" rel="noreferrer">
             github.com/bitcodeAShishcloud/webmarkerextension
           </a>
         </p>
@@ -23,10 +23,10 @@ export function AboutSection() {
         <ul className="flex flex-col gap-1 text-sm">
           {LICENCES.map(l => (
             <li key={l.name} className="flex flex-wrap gap-x-2">
-              <a className="break-all font-mono text-nb-link underline" href={l.url} target="_blank" rel="noreferrer">
+              <a className="break-all font-mono text-wm-link underline" href={l.url} target="_blank" rel="noreferrer">
                 {l.name}
               </a>
-              <span className="text-nb-muted">{l.licence}</span>
+              <span className="text-wm-muted">{l.licence}</span>
             </li>
           ))}
         </ul>

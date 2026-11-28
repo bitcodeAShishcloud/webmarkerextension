@@ -297,8 +297,8 @@ async function moveShortcuts(favorites: OldFavorite[]): Promise<void> {
 /** Providers, keys, the default model, Block rules and the upgrade record, in one write. What is there stays. */
 async function moveSettings(stored: Record<string, unknown>, favorites: number): Promise<void> {
   const at = new Date().toISOString();
-  const now = await chrome.storage.local.get(['nb.providers', 'nb.keys', 'nb.settings', 'nb.siteRules', WHATS_NEW_KEY]);
-  const existing = Array.isArray(now['nb.providers']) ? (now['nb.providers'] as ProviderConfig[]) : [];
+  const now = await chrome.storage.local.get(['wm.providers', 'wm.keys', 'wm.settings', 'wm.siteRules', WHATS_NEW_KEY]);
+  const existing = Array.isArray(now['wm.providers']) ? (now['wm.providers'] as ProviderConfig[]) : [];
   const moved = moveProviders(stored['llm-api-keys']);
   const added = moved.providers.filter(p => !existing.some(e => e.id === p.id));
   const def = moveDefaultModel(stored['agent-models'], added);
@@ -306,14 +306,14 @@ async function moveSettings(stored: Record<string, unknown>, favorites: number):
   const sites = moveBlockedSites(stored['firewall-settings'], at);
 
   const items: Record<string, unknown> = {
-    'nb.providers': [...existing, ...added],
-    'nb.keys': { ...keys, ...((now['nb.keys'] as Record<string, string> | undefined) ?? {}) },
-    'nb.siteRules': { ...sites.rules, ...((now['nb.siteRules'] as Record<string, SiteRuleEntry> | undefined) ?? {}) },
+    'wm.providers': [...existing, ...added],
+    'wm.keys': { ...keys, ...((now['wm.keys'] as Record<string, string> | undefined) ?? {}) },
+    'wm.siteRules': { ...sites.rules, ...((now['wm.siteRules'] as Record<string, SiteRuleEntry> | undefined) ?? {}) },
   };
-  const settings = mergeSettings(now['nb.settings']);
+  const settings = mergeSettings(now['wm.settings']);
   if (def && !settings.defaultModel) {
-    items['nb.settings'] = {
-      ...((now['nb.settings'] as object | undefined) ?? {}),
+    items['wm.settings'] = {
+      ...((now['wm.settings'] as object | undefined) ?? {}),
       defaultModel: def.model,
       ...(def.reasoning ? { reasoning: def.reasoning } : {}),
     };

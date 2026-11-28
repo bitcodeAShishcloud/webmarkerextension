@@ -44,19 +44,19 @@ export function AttachmentChips({ files, onRemove }: { files: PendingFile[]; onR
       {files.map(f => (
         <li
           key={f.ref.id}
-          className="flex max-w-56 items-center gap-1.5 rounded-lg border border-nb-border bg-nb-bg px-1.5 py-1 text-xs shadow-sm">
+          className="flex max-w-56 items-center gap-1.5 rounded-lg border border-wm-border bg-wm-bg px-1.5 py-1 text-xs shadow-sm">
           {f.preview ? (
             <img src={f.preview} alt="" className="size-6 rounded object-cover" />
           ) : (
-            <FileIcon size={14} className="text-nb-link" />
+            <FileIcon size={14} className="text-wm-link" />
           )}
           <span className="truncate">{f.ref.name}</span>
-          <span className="whitespace-nowrap text-nb-muted">{size(f.ref.size)}</span>
+          <span className="whitespace-nowrap text-wm-muted">{size(f.ref.size)}</span>
           {onRemove ? (
             <button
               type="button"
               aria-label={t('composer.removeAttachment', { name: f.ref.name })}
-              className="rounded p-0.5 text-nb-muted hover:bg-nb-surface hover:text-nb-fg"
+              className="rounded p-0.5 text-wm-muted hover:bg-wm-surface hover:text-wm-fg"
               onClick={() => onRemove(f.ref.id)}>
               <CloseIcon size={12} />
             </button>
@@ -97,32 +97,32 @@ function Launcher({
 }) {
   return (
     <ul
-      id="nb-launcher"
+      id="wm-launcher"
       role="listbox"
       aria-label={t('launcher.label')}
-      className="flex max-h-60 flex-col overflow-y-auto rounded-xl border border-nb-border bg-nb-bg p-1 text-xs shadow-pop">
-      {items.length === 0 ? <li className="px-3 py-1.5 text-nb-muted">{t('launcher.none')}</li> : null}
+      className="flex max-h-60 flex-col overflow-y-auto rounded-xl border border-wm-border bg-wm-bg p-1 text-xs shadow-pop">
+      {items.length === 0 ? <li className="px-3 py-1.5 text-wm-muted">{t('launcher.none')}</li> : null}
       {items.map((item, i) => (
         // The input keeps focus and handles the keys (aria-activedescendant); a click picks too.
         // eslint-disable-next-line jsx-a11y/click-events-have-key-events
         <li
           key={item.kind === 'shortcut' ? item.shortcut.id : item.command}
-          id={`nb-launcher-${i}`}
+          id={`wm-launcher-${i}`}
           role="option"
           aria-selected={i === selected}
-          className={`flex cursor-pointer items-baseline gap-2 rounded-lg px-3 py-1.5 ${i === selected ? 'bg-nb-surface' : ''}`}
+          className={`flex cursor-pointer items-baseline gap-2 rounded-lg px-3 py-1.5 ${i === selected ? 'bg-wm-surface' : ''}`}
           onMouseDown={e => e.preventDefault()}
           onClick={() => onPick(item)}>
           {item.kind === 'shortcut' ? (
             <>
-              <span className="font-mono font-medium text-nb-link">/{item.shortcut.name}</span>
+              <span className="font-mono font-medium text-wm-link">/{item.shortcut.name}</span>
               {item.shortcut.pinned ? <StarIcon filled size={12} className="self-center text-amber-500" /> : null}
-              <span className="truncate text-nb-muted">{item.shortcut.description || item.shortcut.text}</span>
+              <span className="truncate text-wm-muted">{item.shortcut.description || item.shortcut.text}</span>
             </>
           ) : (
             <>
-              <span className="font-mono font-medium text-nb-link">/{item.command}</span>
-              <span className="truncate text-nb-muted">
+              <span className="font-mono font-medium text-wm-link">/{item.command}</span>
+              <span className="truncate text-wm-muted">
                 {item.command === 'new' ? t('launcher.new') : t('launcher.compact')}
               </span>
             </>
@@ -438,15 +438,15 @@ export function Composer({
           {quotes.map((q, i) => (
             <li
               key={`${q.url}|${i}`}
-              className="flex items-start gap-1 rounded-lg border-l-2 border-nb-sky bg-nb-bg px-2 py-1 text-xs shadow-sm">
+              className="flex items-start gap-1 rounded-lg border-l-2 border-wm-sky bg-wm-bg px-2 py-1 text-xs shadow-sm">
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-2 italic">“{q.text}”</span>
-                <span className="block truncate text-nb-muted">{q.title || q.url}</span>
+                <span className="block truncate text-wm-muted">{q.title || q.url}</span>
               </span>
               <button
                 type="button"
                 aria-label={t('composer.removeQuote')}
-                className="rounded p-0.5 text-nb-muted hover:bg-nb-surface hover:text-nb-fg"
+                className="rounded p-0.5 text-wm-muted hover:bg-wm-surface hover:text-wm-fg"
                 onClick={() => onRemoveQuote?.(i)}>
                 <CloseIcon size={12} />
               </button>
@@ -466,22 +466,22 @@ export function Composer({
         />
       ) : null}
       {slash ? <Launcher items={items} selected={Math.min(selected, items.length - 1)} onPick={pick} /> : null}
-      <div className="relative flex flex-col rounded-2xl border border-nb-border bg-nb-bg shadow-soft transition-colors focus-within:border-nb-accent/60 focus-within:ring-2 focus-within:ring-nb-accent/20">
+      <div className="relative flex flex-col rounded-2xl border border-wm-border bg-wm-bg shadow-soft transition-colors focus-within:border-wm-accent/60 focus-within:ring-2 focus-within:ring-wm-accent/20">
         <textarea
           ref={input}
-          id="nb-composer-input"
+          id="wm-composer-input"
           rows={1}
           value={text}
           role={slash ? 'combobox' : undefined}
           aria-expanded={slash ? true : undefined}
-          aria-controls={slash ? 'nb-launcher' : undefined}
+          aria-controls={slash ? 'wm-launcher' : undefined}
           aria-activedescendant={
-            slash && items.length ? `nb-launcher-${Math.min(selected, items.length - 1)}` : undefined
+            slash && items.length ? `wm-launcher-${Math.min(selected, items.length - 1)}` : undefined
           }
           aria-label={t('composer.placeholder')}
           placeholder={t('composer.placeholder')}
           disabled={noModel}
-          className="max-h-[min(50vh,400px)] min-h-24 w-full resize-none bg-transparent px-3.5 pb-1 pt-3 text-[15px] placeholder:text-nb-muted focus:outline-none disabled:cursor-not-allowed"
+          className="max-h-[min(50vh,400px)] min-h-24 w-full resize-none bg-transparent px-3.5 pb-1 pt-3 text-[15px] placeholder:text-wm-muted focus:outline-none disabled:cursor-not-allowed"
           onChange={e => {
             setText(e.target.value);
             setRecall(null);
@@ -541,7 +541,7 @@ export function Composer({
                   aria-expanded={menu}
                   disabled={!canAttach || full}
                   title={full ? t('composer.attachFull', { count: MAX_FILES }) : undefined}
-                  className="flex size-7 items-center justify-center rounded-lg text-nb-muted transition-colors hover:bg-nb-surface hover:text-nb-fg disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="flex size-7 items-center justify-center rounded-lg text-wm-muted transition-colors hover:bg-wm-surface hover:text-wm-fg disabled:opacity-40 disabled:hover:bg-transparent"
                   onClick={() => setMenu(open => !open)}>
                   <PlusIcon size={18} />
                 </button>
@@ -554,11 +554,11 @@ export function Composer({
                       e.stopPropagation();
                       setMenu(false);
                     }}
-                    className="absolute bottom-9 left-0 z-10 flex w-52 flex-col rounded-xl border border-nb-border bg-nb-bg p-1 text-xs shadow-pop">
+                    className="absolute bottom-9 left-0 z-10 flex w-52 flex-col rounded-xl border border-wm-border bg-wm-bg p-1 text-xs shadow-pop">
                     <button
                       type="button"
                       role="menuitem"
-                      className="rounded-lg px-3 py-1.5 text-left hover:bg-nb-surface focus-visible:bg-nb-surface focus-visible:outline-none"
+                      className="rounded-lg px-3 py-1.5 text-left hover:bg-wm-surface focus-visible:bg-wm-surface focus-visible:outline-none"
                       onClick={() => {
                         setMenu(false);
                         picker.current?.click();
@@ -569,7 +569,7 @@ export function Composer({
                       <button
                         type="button"
                         role="menuitem"
-                        className="rounded-lg px-3 py-1.5 text-left hover:bg-nb-surface focus-visible:bg-nb-surface focus-visible:outline-none"
+                        className="rounded-lg px-3 py-1.5 text-left hover:bg-wm-surface focus-visible:bg-wm-surface focus-visible:outline-none"
                         onClick={() => {
                           setMenu(false);
                           onScreenshot();
@@ -633,10 +633,10 @@ export function Composer({
                       : 'composer.voice',
                 )}
                 disabled={noModel}
-                className={`flex size-7 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-40 disabled:hover:bg-transparent ${voice === 'recording' ? 'animate-pulse bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-300' : 'text-nb-muted hover:bg-nb-surface hover:text-nb-fg'}`}
+                className={`flex size-7 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-40 disabled:hover:bg-transparent ${voice === 'recording' ? 'animate-pulse bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-300' : 'text-wm-muted hover:bg-wm-surface hover:text-wm-fg'}`}
                 onClick={pressMic}>
                 {voice === 'transcribing' ? (
-                  <SpinnerIcon size={15} className="text-nb-link motion-safe:animate-spin" />
+                  <SpinnerIcon size={15} className="text-wm-link motion-safe:animate-spin" />
                 ) : (
                   <MicIcon size={17} />
                 )}
@@ -657,7 +657,7 @@ export function Composer({
               disabled={(!text.trim() && !files.length && !quotes.length) || !model}
               aria-label={t('composer.send')}
               title={t('composer.send')}
-              className="flex size-7 shrink-0 items-center justify-center rounded-full bg-nb-accent text-white shadow-sm transition-colors hover:bg-nb-accent-strong disabled:opacity-40 disabled:shadow-none disabled:hover:bg-nb-accent"
+              className="flex size-7 shrink-0 items-center justify-center rounded-full bg-wm-accent text-white shadow-sm transition-colors hover:bg-wm-accent-strong disabled:opacity-40 disabled:shadow-none disabled:hover:bg-wm-accent"
               onClick={send}>
               <SendIcon size={14} />
             </button>

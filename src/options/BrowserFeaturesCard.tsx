@@ -1,4 +1,4 @@
-// Additional browser permissions: Chrome permissions Nanobrowser asks for only when the user allows them (tab groups, notifications,
+// Additional browser permissions: Chrome permissions WebMarker Extensions asks for only when the user allows them (tab groups, notifications,
 // saving files). Settings → Permissions lists each with a green check once allowed, as the Microphone card does; the
 // welcome page's tips show one row. Allow asks Chrome for all of them in one dialog, from the click.
 import { Button } from '@src/ui/components';
@@ -31,7 +31,7 @@ function Mark({ allowed }: { allowed: boolean }) {
     <span
       role="img"
       aria-label={t('perm.features.notYet')}
-      className="block size-6 rounded-full border-2 border-nb-border"
+      className="block size-6 rounded-full border-2 border-wm-border"
     />
   );
 }

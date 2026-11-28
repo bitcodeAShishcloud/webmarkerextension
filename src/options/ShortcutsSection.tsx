@@ -15,7 +15,7 @@ import { SettingsCard } from './SettingsCard';
 const NO_PROVIDERS: ProviderConfig[] = [];
 const EMPTY: ShortcutDraft = { name: '', description: '', text: '' };
 const ICON_BUTTON =
-  'rounded-md p-1.5 text-nb-muted hover:bg-nb-surface hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent';
+  'rounded-md p-1.5 text-wm-muted hover:bg-wm-surface hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent';
 
 export function ShortcutsSection() {
   const shortcuts = useShortcuts();
@@ -42,7 +42,7 @@ export function ShortcutsSection() {
           {t('shortcut.new')}
         </Button>
         {shortcuts.length ? (
-          <ul className="divide-y divide-nb-border border-t border-nb-border" aria-label={t('settings.nav.shortcuts')}>
+          <ul className="divide-y divide-wm-border border-t border-wm-border" aria-label={t('settings.nav.shortcuts')}>
             {shortcuts.map(s => (
               <li key={s.id} className="flex flex-col gap-1 py-3">
                 <div className="flex items-center gap-2">
@@ -51,7 +51,7 @@ export function ShortcutsSection() {
                     aria-pressed={!!s.pinned}
                     aria-label={`${s.pinned ? t('shortcut.unpin') : t('shortcut.pin')} /${s.name}`}
                     title={s.pinned ? t('shortcut.unpin') : t('shortcut.pin')}
-                    className={`-ml-1 flex size-7 items-center justify-center rounded-lg hover:bg-nb-surface ${s.pinned ? 'text-amber-500' : 'text-nb-muted hover:text-nb-fg'}`}
+                    className={`-ml-1 flex size-7 items-center justify-center rounded-lg hover:bg-wm-surface ${s.pinned ? 'text-amber-500' : 'text-wm-muted hover:text-wm-fg'}`}
                     onClick={() => void setPinned(s.id, !s.pinned)}>
                     <StarIcon filled={!!s.pinned} size={16} />
                   </button>
@@ -86,9 +86,9 @@ export function ShortcutsSection() {
                     </button>
                   )}
                 </div>
-                {s.description ? <p className="text-xs text-nb-muted">{s.description}</p> : null}
+                {s.description ? <p className="text-xs text-wm-muted">{s.description}</p> : null}
                 <p className="line-clamp-2 whitespace-pre-wrap text-sm">{s.text}</p>
-                {s.startUrl ? <p className="truncate text-xs text-nb-muted">{s.startUrl}</p> : null}
+                {s.startUrl ? <p className="truncate text-xs text-wm-muted">{s.startUrl}</p> : null}
               </li>
             ))}
           </ul>
@@ -99,13 +99,13 @@ export function ShortcutsSection() {
           <Dialog.Overlay className="fixed inset-0 bg-black/40" />
           <Dialog.Content
             aria-describedby={undefined}
-            className="fixed left-1/2 top-1/2 flex max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-xl border border-nb-border bg-nb-bg p-5 shadow-pop focus:outline-none sm:p-6">
+            className="fixed left-1/2 top-1/2 flex max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-xl border border-wm-border bg-wm-bg p-5 shadow-pop focus:outline-none sm:p-6">
             <div className="flex items-center gap-2">
               <Dialog.Title className="flex-1 text-xl font-semibold">
                 {editing?.id ? t('shortcut.editTitle', { name: editing.name }) : t('shortcut.new')}
               </Dialog.Title>
               <Dialog.Close
-                className="flex size-8 items-center justify-center rounded-lg text-nb-muted hover:bg-nb-surface hover:text-nb-fg"
+                className="flex size-8 items-center justify-center rounded-lg text-wm-muted hover:bg-wm-surface hover:text-wm-fg"
                 aria-label={t('common.close')}>
                 <CloseIcon size={18} />
               </Dialog.Close>

@@ -76,7 +76,7 @@ const options = (op: string, extra: Record<string, unknown> = {}) =>
   chrome.runtime.sendMessage({ nbTest: 'options', op, ...extra }) as Promise<{ ok: boolean; body?: string }>;
 
 async function conversationOf(tabId: number): Promise<string | undefined> {
-  const scope = (await chrome.storage.session.get('nb.scope'))['nb.scope'] as
+  const scope = (await chrome.storage.session.get('wm.scope'))['wm.scope'] as
     { tabs: Record<string, { conversationId: string }> } | undefined;
   return scope?.tabs[tabId]?.conversationId;
 }
@@ -136,7 +136,7 @@ defineCheck({
       if (!conversationId) throw new Error('the start tab has no conversation');
       await notifyFinished(conversationId, true, id);
       await notifyNeeds(
-        { id: 'nb-check', kind: 'save-file', conversationId, tabId: id, data: {}, openedAt: new Date().toISOString() },
+        { id: 'wm-check', kind: 'save-file', conversationId, tabId: id, data: {}, openedAt: new Date().toISOString() },
         id,
       );
       report.notificationSkipped = true;
@@ -148,7 +148,7 @@ defineCheck({
           toolCalls: [
             {
               name: 'save_file',
-              input: { filename: 'nb-check-optional.csv', content: 'name,price\nkettle,49.90\n', mimeType: 'text/csv' },
+              input: { filename: 'wm-check-optional.csv', content: 'name,price\nkettle,49.90\n', mimeType: 'text/csv' },
             },
           ],
         },
@@ -160,7 +160,7 @@ defineCheck({
         b => b.includes('Save this file?'),
         'the Save card in Auto mode',
       );
-      report.cardInAuto = card.includes('nb-check-optional.csv');
+      report.cardInAuto = card.includes('wm-check-optional.csv');
       report.askFirstShown = card.includes('Chrome asks you first to let WebMarker Extensions save files.');
       await panel(id, 'click', { label: 'Save' });
       const refused = await until(
@@ -178,7 +178,7 @@ defineCheck({
       await appendEntry(conversationId, {
         type: 'ui',
         kind: 'download',
-        data: { name: 'nb-check-saved.csv', downloadId: 1, bytes: 26 },
+        data: { name: 'wm-check-saved.csv', downloadId: 1, bytes: 26 },
       });
       // The panel is opened again, so it reads the conversation from the store.
       await chrome.tabs.update(view.id!, { url: 'about:blank' });
@@ -186,8 +186,8 @@ defineCheck({
       await chrome.tabs.update(view.id!, { url: chrome.runtime.getURL(`/sidepanel.html#tab=${id}`) });
       await waitForLoad(view.id!);
       await sleep(600);
-      const saved = await waitForText(id, 'Saved nb-check-saved.csv');
-      const line = saved.transcript.split('\n').findIndex(l => l.includes('Saved nb-check-saved.csv'));
+      const saved = await waitForText(id, 'Saved wm-check-saved.csv');
+      const line = saved.transcript.split('\n').findIndex(l => l.includes('Saved wm-check-saved.csv'));
       const near = saved.transcript
         .split('\n')
         .slice(line, line + 4)

@@ -18,7 +18,7 @@ describe('cards', () => {
   it('a take-over the agent asks for keeps its own title, even when the agent copies the detected-step title', () => {
     const html = render(
       card('ask-takeover', {
-        message: 'Nanobrowser detected a step that is yours: enter your password',
+        message: 'WebMarker Extensions detected a step that is yours: enter your password',
         site: 'evil.example',
       }),
     );

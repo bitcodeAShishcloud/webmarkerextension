@@ -53,7 +53,7 @@ last_mapped_at: 2026-10-30
 ## Data Storage
 
 **Databases:**
-- IndexedDB `nanobrowser` (via `idb`, version 1) - `src/store/db.ts`
+- IndexedDB `webmarker` (via `idb`, version 1) - `src/store/db.ts`
   - Connection: browser IndexedDB
   - Client: `idb` (`openDB`)
   - Stores: `conversations`, `entries`, `runs`, `blobs`, `shortcuts`

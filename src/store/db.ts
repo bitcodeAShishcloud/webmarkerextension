@@ -4,7 +4,7 @@ import { openDB } from 'idb';
 import type { DBSchema, IDBPDatabase } from 'idb';
 import type { Conversation, Entry, RunRecord, StoredBlob, StoredShortcut } from './types';
 
-export interface NanoDB extends DBSchema {
+export interface WebMarkerDB extends DBSchema {
   conversations: { key: string; value: Conversation; indexes: { updatedAt: string } };
   entries: { key: string; value: Entry; indexes: { conversationId: string } };
   runs: { key: string; value: RunRecord; indexes: { status: string } };
@@ -12,13 +12,13 @@ export interface NanoDB extends DBSchema {
   shortcuts: { key: string; value: StoredShortcut };
 }
 
-export const DB_NAME = 'nanobrowser';
+export const DB_NAME = 'webmarker';
 export const DB_VERSION = 1;
 
-let opening: Promise<IDBPDatabase<NanoDB>> | null = null;
+let opening: Promise<IDBPDatabase<WebMarkerDB>> | null = null;
 
-export function db(): Promise<IDBPDatabase<NanoDB>> {
-  opening ??= openDB<NanoDB>(DB_NAME, DB_VERSION, {
+export function db(): Promise<IDBPDatabase<WebMarkerDB>> {
+  opening ??= openDB<WebMarkerDB>(DB_NAME, DB_VERSION, {
     upgrade(database, oldVersion) {
       if (oldVersion < 1) {
         database.createObjectStore('conversations', { keyPath: 'id' }).createIndex('updatedAt', 'updatedAt');

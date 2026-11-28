@@ -38,11 +38,11 @@ defineCheck({
     'The microphone button without a voice model, Settings → Providers → Voice input, a recording from the fake microphone transcribed by the fake voice model into the message box, and the microphone page.',
   async run() {
     await seedFixtureModel();
-    const stored = (await chrome.storage.local.get('nb.settings'))['nb.settings'] ?? {};
+    const stored = (await chrome.storage.local.get('wm.settings'))['wm.settings'] ?? {};
     await chrome.storage.local.set({
-      'nb.providers': [FIXTURE_PROVIDER, VOICE_PROVIDER],
-      'nb.keys': {},
-      'nb.settings': { ...stored, voiceModel: null, dictationLanguage: 'auto' },
+      'wm.providers': [FIXTURE_PROVIDER, VOICE_PROVIDER],
+      'wm.keys': {},
+      'wm.settings': { ...stored, voiceModel: null, dictationLanguage: 'auto' },
     });
     const report: Record<string, unknown> = {};
 
@@ -63,7 +63,7 @@ defineCheck({
     let page = (await options('read')).body ?? '';
     report.voiceCard = /Voice input/.test(page) && /Voice model/.test(page) && /Detect automatically/.test(page);
     report.needsKeyHint = /Add an OpenAI or Google Gemini provider/.test(page);
-    await chrome.storage.local.set({ 'nb.keys': { [VOICE_PROVIDER.id]: 'sk-fixture' } });
+    await chrome.storage.local.set({ 'wm.keys': { [VOICE_PROVIDER.id]: 'sk-fixture' } });
     await sleep(600);
     page = (await options('read')).body ?? '';
     report.offered = page.includes('OpenAI · GPT Transcribe');
@@ -74,7 +74,7 @@ defineCheck({
     await sleep(400);
     report.image = await chrome.tabs.captureVisibleTab(settings.windowId, { format: 'png' });
     await chrome.tabs.remove(settings.id!);
-    const saved = (await chrome.storage.local.get('nb.settings'))['nb.settings'] as Record<string, unknown> & {
+    const saved = (await chrome.storage.local.get('wm.settings'))['wm.settings'] as Record<string, unknown> & {
       voiceModel?: { model?: string } | null;
       dictationLanguage?: string;
     };
@@ -117,8 +117,8 @@ defineCheck({
     await chrome.tabs.remove(mic.id!);
 
     await chrome.storage.local.set({
-      'nb.keys': {},
-      'nb.settings': { ...saved, voiceModel: null, dictationLanguage: 'auto' },
+      'wm.keys': {},
+      'wm.settings': { ...saved, voiceModel: null, dictationLanguage: 'auto' },
     });
     const failed = Object.entries(report).filter(([, v]) => v === false);
     if (failed.length)

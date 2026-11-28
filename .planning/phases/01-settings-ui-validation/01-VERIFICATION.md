@@ -80,7 +80,7 @@ None. No new-scope findings were raised in this re-verification; all observation
 | `src/options/VoiceCard.tsx` | choices filter disabled providers | ✓ VERIFIED | 64 lines; line 23 |
 | `src/llm/providers.ts` | `normalizeBaseUrl`, `validateBaseUrl`, `openAICompatibleBaseUrl` with `/v1` | ✓ VERIFIED | 205 lines; lines 59-101; gsd-tools `verify.artifacts`: exists, no issues |
 | `src/ui/icons.tsx` | `EyeIcon` filled support | ✓ VERIFIED | `filled` prop used at `ProvidersSection.tsx:857` |
-| `src/ui/index.css` | Warm-gray theme with AA-contrast muted token | ✓ VERIFIED | `--nb-muted: 56 51 45` (= #38332D, 5.574:1) in `:root` and `.dark` (lines 5-30) |
+| `src/ui/index.css` | Warm-gray theme with AA-contrast muted token | ✓ VERIFIED | `--wm-muted: 56 51 45` (= #38332D, 5.574:1) in `:root` and `.dark` (lines 5-30) |
 
 ### Key Link Verification
 
@@ -180,7 +180,7 @@ Disabled tests on requirements: 0. Circular patterns: 0. Insufficient assertions
 | Later change | Files affected | Effect on Phase 1 must-haves |
 |--------------|----------------|------------------------------|
 | Rebrand (commits `4074b1f`, `36e06e7`, `391091e`) | Locale catalogues, UI strings, package/manifest | No Phase 1 `models.*` key was removed or renamed; type-check and catalogue parity pass. Product-name strings still consistently read "WebMarker Extensions". |
-| Warm-gray theme + contrast fix (commit `d7f2117`, `src/ui/index.css`) | Theme tokens | `--nb-muted` = `56 51 45` = #38332D (5.574:1, WCAG AA) in both themes; amber validation warning remains distinct. No Phase 1 logic touched. |
+| Warm-gray theme + contrast fix (commit `d7f2117`, `src/ui/index.css`) | Theme tokens | `--wm-muted` = `56 51 45` = #38332D (5.574:1, WCAG AA) in both themes; amber validation warning remains distinct. No Phase 1 logic touched. |
 | Regex fix (commit `db9927b`) | `ProvidersSection.tsx` | Resolves the open T-01-01 finding; positive-integer overrides now persist as specified in D-04. |
 
 No regressions detected.

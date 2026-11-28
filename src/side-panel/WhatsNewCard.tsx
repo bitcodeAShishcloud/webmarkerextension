@@ -24,7 +24,7 @@ function openSettings(section: string): void {
 }
 
 const smallButton =
-  'shrink-0 rounded-lg border border-nb-border bg-nb-bg px-2.5 py-1 text-xs font-medium text-nb-fg shadow-sm transition-colors hover:bg-nb-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nb-accent';
+  'shrink-0 rounded-lg border border-wm-border bg-wm-bg px-2.5 py-1 text-xs font-medium text-wm-fg shadow-sm transition-colors hover:bg-wm-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wm-accent';
 
 function Row({ children, action, run }: { children: ReactNode; action: string; run: () => void }) {
   return (
@@ -66,9 +66,9 @@ export function WhatsNewCard({ release }: { release: string }) {
   return (
     <section
       aria-label={t('whatsNew.title', { version: release })}
-      className="flex flex-col gap-2.5 rounded-2xl border border-nb-border bg-nb-bg p-3.5 text-sm shadow-soft">
-      <h2 className="font-semibold text-nb-fg">{t('whatsNew.title', { version: release })}</h2>
-      <ul className="flex list-disc flex-col gap-1.5 pl-5 leading-relaxed text-nb-fg marker:text-nb-muted">
+      className="flex flex-col gap-2.5 rounded-2xl border border-wm-border bg-wm-bg p-3.5 text-sm shadow-soft">
+      <h2 className="font-semibold text-wm-fg">{t('whatsNew.title', { version: release })}</h2>
+      <ul className="flex list-disc flex-col gap-1.5 pl-5 leading-relaxed text-wm-fg marker:text-wm-muted">
         {WHATS_NEW[release].map(key => (
           <li key={key}>
             {t(key)}
@@ -77,15 +77,15 @@ export function WhatsNewCard({ release }: { release: string }) {
         ))}
       </ul>
       {rows.length ? (
-        <div className="flex flex-col gap-2 border-t border-nb-border pt-2.5">
-          <h3 className="text-xs font-medium text-nb-muted">{t('whatsNew.fromOld')}</h3>
-          <ul className="flex flex-col gap-2 text-nb-fg">{rows}</ul>
+        <div className="flex flex-col gap-2 border-t border-wm-border pt-2.5">
+          <h3 className="text-xs font-medium text-wm-muted">{t('whatsNew.fromOld')}</h3>
+          <ul className="flex flex-col gap-2 text-wm-fg">{rows}</ul>
         </div>
       ) : null}
       <div className="flex justify-end pt-0.5">
         <button
           type="button"
-          className="rounded-lg bg-nb-accent px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-nb-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nb-accent"
+          className="rounded-lg bg-wm-accent px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-wm-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wm-accent"
           onClick={close}>
           {t('whatsNew.gotIt')}
         </button>

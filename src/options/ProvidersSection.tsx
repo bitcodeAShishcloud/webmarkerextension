@@ -75,7 +75,7 @@ function updateProvider(id: string, patch: Partial<ProviderConfig>): Promise<voi
 }
 
 const ICON_BUTTON =
-  'rounded-md p-1.5 text-nb-muted hover:bg-nb-surface hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent';
+  'rounded-md p-1.5 text-wm-muted hover:bg-wm-surface hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent';
 
 export function ProvidersSection() {
   const providers = useStorage(providersStorage, EMPTY_PROVIDERS);
@@ -117,7 +117,7 @@ export function ProvidersSection() {
         description={t('models.defaultModelHint')}
         className="flex flex-wrap items-center gap-x-8 gap-y-3">
         <label className="flex min-w-0 max-w-full items-center gap-3">
-          <span className="text-nb-muted">{t('models.model')}</span>
+          <span className="text-wm-muted">{t('models.model')}</span>
           <Select
             aria-label={t('models.defaultModel')}
             className="min-w-0 sm:max-w-xs"
@@ -136,7 +136,7 @@ export function ProvidersSection() {
         </label>
         {effort ? (
           <label className="flex items-center gap-3">
-            <span className="text-nb-muted">{t('agent.reasoning')}</span>
+            <span className="text-wm-muted">{t('agent.reasoning')}</span>
             <Select
               aria-label={t('agent.reasoning')}
               value={effort.shown}
@@ -154,7 +154,7 @@ export function ProvidersSection() {
       <SettingsCard title={t('settings.nav.providers')} className="flex flex-col gap-4">
         <Notice tone="ok">{t('models.keysNote')}</Notice>
         {providers.length ? (
-          <ul className="divide-y divide-nb-border border-y border-nb-border">
+          <ul className="divide-y divide-wm-border border-y border-wm-border">
             {providers.map(p => (
               <ProviderItem key={p.id} provider={p} />
             ))}
@@ -177,7 +177,7 @@ function AddProvider({ onAdd }: { onAdd: (choice: string) => void }) {
       <ChoiceMenu label={t('models.addProvider')} choices={CHOICES} value={choice} onChoose={setChoice} />
       <Button
         variant="primary"
-        className="inline-flex items-center gap-1.5 border border-nb-accent"
+        className="inline-flex items-center gap-1.5 border border-wm-accent"
         onClick={() => onAdd(choice)}>
         <PlusIcon size={16} />
         {t('models.addProvider')}
@@ -241,7 +241,7 @@ function ChoiceMenu({
         aria-expanded={open}
         data-label={label}
         data-value={current.value}
-        className="flex items-center gap-2 rounded-lg border border-nb-border bg-nb-bg py-1.5 pl-2.5 pr-2 text-sm focus:border-nb-accent focus:outline-none focus:ring-2 focus:ring-nb-accent/25"
+        className="flex items-center gap-2 rounded-lg border border-wm-border bg-wm-bg py-1.5 pl-2.5 pr-2 text-sm focus:border-wm-accent focus:outline-none focus:ring-2 focus:ring-wm-accent/25"
         onClick={() => setOpen(o => !o)}>
         {current.label}
         <ChevronIcon size={14} className={`transition-transform ${open ? '-rotate-90' : 'rotate-90'}`} />
@@ -265,7 +265,7 @@ function ChoiceMenu({
               items[(at + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length]?.focus();
             }
           }}
-          className={`absolute left-0 z-10 flex w-56 flex-col rounded-xl border border-nb-border bg-nb-bg p-1 text-sm shadow-pop ${above ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+          className={`absolute left-0 z-10 flex w-56 flex-col rounded-xl border border-wm-border bg-wm-bg p-1 text-sm shadow-pop ${above ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
           {choices.map(c => (
             <button
               key={c.value}
@@ -273,13 +273,13 @@ function ChoiceMenu({
               role="menuitemradio"
               aria-checked={c.value === value}
               data-value={c.value}
-              className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-left hover:bg-nb-surface focus-visible:bg-nb-surface focus-visible:outline-none"
+              className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-left hover:bg-wm-surface focus-visible:bg-wm-surface focus-visible:outline-none"
               onClick={() => {
                 close();
                 onChoose(c.value);
               }}>
               <span className="flex-1">{c.label}</span>
-              <CheckIcon size={16} className={c.value === value ? 'text-nb-link' : 'invisible'} />
+              <CheckIcon size={16} className={c.value === value ? 'text-wm-link' : 'invisible'} />
             </button>
           ))}
         </div>
@@ -292,7 +292,7 @@ function ChoiceMenu({
 function Line({ label, children }: { label: string; children: ReactNode }) {
   return (
     <>
-      <span className="text-nb-muted sm:pt-1.5">{label}</span>
+      <span className="text-wm-muted sm:pt-1.5">{label}</span>
       <div className="flex min-w-0 flex-col gap-2">{children}</div>
     </>
   );
@@ -421,7 +421,7 @@ function ProviderItem({ provider }: { provider: ProviderConfig }) {
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{name || info.label}</span>
         {name && name !== info.label && !PRESETS.some(p => p.label === name) ? (
-          <span className="text-sm text-nb-muted">{info.label}</span>
+          <span className="text-sm text-wm-muted">{info.label}</span>
         ) : null}
         <span className="flex-1" />
         <Button onClick={testAll} disabled={testing || !provider.models.length}>
@@ -562,14 +562,14 @@ function ProviderItem({ provider }: { provider: ProviderConfig }) {
               {t('models.fetchModels')}
             </Button>
             {listing ? (
-              <span className="text-nb-muted">{t('models.listing')}</span>
+              <span className="text-wm-muted">{t('models.listing')}</span>
             ) : (
               <ListedCount list={listed} showAll={showAll} onShowAll={() => setShowAll(true)} />
             )}
           </div>
           {/* A name typed or picked is not kept until Add is pressed, which a user may not know. */}
           {newModel.trim() && !provider.models.some(m => m.name === newModel.trim()) ? (
-            <p className="text-nb-muted">{t('models.addHint')}</p>
+            <p className="text-wm-muted">{t('models.addHint')}</p>
           ) : null}
         </Line>
       </div>
@@ -641,7 +641,7 @@ function DraftField({
             type="button"
             aria-label={saveLabel}
             title={saveLabel}
-            className="rounded-md p-1.5 text-emerald-700 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent dark:text-emerald-400 dark:hover:bg-emerald-950"
+            className="rounded-md p-1.5 text-emerald-700 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent dark:text-emerald-400 dark:hover:bg-emerald-950"
             onClick={save}>
             <CheckIcon size={16} />
           </button>
@@ -680,12 +680,12 @@ function KeyField({
   if (saved) {
     return (
       <div className="group flex items-center gap-1">
-        <Input aria-label={label} className="w-full text-nb-muted sm:max-w-sm" readOnly value={'•'.repeat(16)} />
+        <Input aria-label={label} className="w-full text-wm-muted sm:max-w-sm" readOnly value={'•'.repeat(16)} />
         <button
           type="button"
           aria-label={t('models.clearKey')}
           title={t('models.clearKey')}
-          className="rounded-md p-1.5 text-red-600 opacity-0 hover:bg-red-50 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent group-hover:opacity-100 dark:text-red-400 dark:hover:bg-red-950"
+          className="rounded-md p-1.5 text-red-600 opacity-0 hover:bg-red-50 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent group-hover:opacity-100 dark:text-red-400 dark:hover:bg-red-950"
           onClick={onClear}>
           <CloseIcon size={16} />
         </button>
@@ -719,7 +719,7 @@ function KeyField({
             type="button"
             aria-label={t('models.saveKey')}
             title={t('models.saveKey')}
-            className="rounded-md p-1.5 text-emerald-700 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent dark:text-emerald-400 dark:hover:bg-emerald-950"
+            className="rounded-md p-1.5 text-emerald-700 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent dark:text-emerald-400 dark:hover:bg-emerald-950"
             onClick={save}>
             <CheckIcon size={16} />
           </button>
@@ -852,18 +852,18 @@ function ModelChip({
             `${t('models.testOk', { ms: result.ms })}${result.tested?.reasons !== undefined ? ` · ${t(result.tested.reasons ? 'models.reasons' : 'models.noReasoning')}` : ''}`
           : undefined
       }
-      className={`group flex flex-col gap-1.5 rounded-lg border py-1 pl-2.5 pr-1 ${model.noToolCalling ? 'border-red-300 dark:border-red-800' : 'border-nb-border'} bg-nb-surface`}>
+      className={`group flex flex-col gap-1.5 rounded-lg border py-1 pl-2.5 pr-1 ${model.noToolCalling ? 'border-red-300 dark:border-red-800' : 'border-wm-border'} bg-wm-surface`}>
       <div className="flex items-center gap-1.5">
-        <EyeIcon size={14} filled={effectiveVision} className={effectiveVision ? '' : 'text-nb-muted opacity-40'} />
+        <EyeIcon size={14} filled={effectiveVision} className={effectiveVision ? '' : 'text-wm-muted opacity-40'} />
         {passed ? <CheckIcon size={14} className="text-emerald-600 dark:text-emerald-400" /> : null}
         <span className="font-mono">{model.name}</span>
-        {testing ? <span className="text-nb-muted">· {t('models.testing')}</span> : null}
+        {testing ? <span className="text-wm-muted">· {t('models.testing')}</span> : null}
         {!testing && model.noToolCalling ? (
           <span className="text-red-700 dark:text-red-300">· {t('models.noToolCalling')}</span>
         ) : null}
         <button
           type="button"
-          className="ml-auto rounded px-1.5 py-0.5 text-xs text-nb-muted hover:bg-nb-bg hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent"
+          className="ml-auto rounded px-1.5 py-0.5 text-xs text-wm-muted hover:bg-wm-bg hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent"
           onClick={() => setExpanded(e => !e)}
           aria-expanded={expanded}>
           {t('models.details')}
@@ -872,15 +872,15 @@ function ModelChip({
           type="button"
           aria-label={t('models.removeModel', { name: model.name })}
           title={t('models.removeModel', { name: model.name })}
-          className="rounded p-0.5 text-nb-muted opacity-0 hover:bg-nb-bg hover:text-nb-fg focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent group-hover:opacity-100"
+          className="rounded p-0.5 text-wm-muted opacity-0 hover:bg-wm-bg hover:text-wm-fg focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent group-hover:opacity-100"
           onClick={onRemove}>
           <CloseIcon size={14} />
         </button>
       </div>
       {expanded ? (
-        <div className="flex flex-col gap-2 border-t border-nb-border pt-2 text-sm">
+        <div className="flex flex-col gap-2 border-t border-wm-border pt-2 text-sm">
           <label className="flex items-center gap-2">
-            <span className="w-32 text-nb-muted">{t('models.contextWindow')}</span>
+            <span className="w-32 text-wm-muted">{t('models.contextWindow')}</span>
             <Input
               aria-label={t('models.contextWindow')}
               className="w-28"
@@ -900,12 +900,12 @@ function ModelChip({
               }}
             />
             {model.overrides?.contextWindow === undefined && detectedContext !== undefined ? (
-              <span className="rounded bg-nb-surface px-1.5 py-0.5 text-xs text-nb-muted">{t('models.detected')}</span>
+              <span className="rounded bg-wm-surface px-1.5 py-0.5 text-xs text-wm-muted">{t('models.detected')}</span>
             ) : null}
             {cwError ? <span className="text-red-700 dark:text-red-300">{t('models.invalidNumber')}</span> : null}
           </label>
           <label className="flex items-center gap-2">
-            <span className="w-32 text-nb-muted">{t('models.maxTokens')}</span>
+            <span className="w-32 text-wm-muted">{t('models.maxTokens')}</span>
             <Input
               aria-label={t('models.maxTokens')}
               className="w-28"
@@ -925,12 +925,12 @@ function ModelChip({
               }}
             />
             {model.overrides?.maxOutput === undefined && detectedMaxOutput !== undefined ? (
-              <span className="rounded bg-nb-surface px-1.5 py-0.5 text-xs text-nb-muted">{t('models.detected')}</span>
+              <span className="rounded bg-wm-surface px-1.5 py-0.5 text-xs text-wm-muted">{t('models.detected')}</span>
             ) : null}
             {moError ? <span className="text-red-700 dark:text-red-300">{t('models.invalidNumber')}</span> : null}
           </label>
           <div className="flex items-center gap-2">
-            <span className="w-32 text-nb-muted">{t('models.vision')}</span>
+            <span className="w-32 text-wm-muted">{t('models.vision')}</span>
             <div className="flex gap-1">
               {(['auto', 'on', 'off'] as const).map(v => (
                 <Button
@@ -944,14 +944,14 @@ function ModelChip({
             </div>
             {visionState === 'auto' && detectedVision !== undefined ? (
               <span
-                className="rounded bg-nb-surface px-1.5 py-0.5 text-xs text-nb-muted"
+                className="rounded bg-wm-surface px-1.5 py-0.5 text-xs text-wm-muted"
                 title={`${t(visionSourceKey)}: ${detectedVision ? t('models.visionOn') : t('models.visionOff')}`}>
                 {t('models.detected')}
               </span>
             ) : null}
           </div>
           {visionState === 'on' && detectedVision === false ? (
-            <p className="text-xs text-nb-muted">{t('models.visionConflict', { value: t('models.visionOff') })}</p>
+            <p className="text-xs text-wm-muted">{t('models.visionConflict', { value: t('models.visionOff') })}</p>
           ) : null}
         </div>
       ) : null}
@@ -981,12 +981,12 @@ export function ListedCount({
   if (!total) return null;
   const partial = list.hidden.length > 0 && !showAll;
   return (
-    <span className="text-nb-muted">
+    <span className="text-wm-muted">
       {partial ? t('models.listedOf', { count: list.models.length, total }) : t('models.listed', { count: total })}
       {partial ? (
         <button
           type="button"
-          className="ml-2 text-nb-link underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent"
+          className="ml-2 text-wm-link underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent"
           onClick={onShowAll}>
           {t('models.showAll')}
         </button>

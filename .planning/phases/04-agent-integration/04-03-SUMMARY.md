@@ -68,7 +68,7 @@ key-files:
 key-decisions:
   - "Exact product name WebMarker Extensions (Title Case) per D-04; package name webmarker-extensions; version stays 0.3.0"
   - "GitHub links repointed to https://github.com/bitcodeAShishcloud/webmarkerextension; Web Store/Discord/X/sponsor/DeepWiki links removed from README"
-  - "Internal identifiers (nb.* keys, nb-* classes, nb-panel port, .nanobrowser, IndexedDB name) left untouched per D-07"
+  - "Internal identifiers (nb.* keys, wm-* classes, wm-panel port, .webmarker, IndexedDB name) left untouched per D-07"
   - "Upgrade fixtures fixtures/upgrade/old-manifest.json and old-storage.json left byte-for-byte unchanged per D-10"
   - "PRIVACY.md analytics/PostHog statements preserved; only product name changed per D-11"
   - "SEEDED prompts in upgrade.ts rebranded/removed so upgrade.ts carries no legacy product token; upgrade tests updated to match"
@@ -106,7 +106,7 @@ status: complete
 - OpenRouter `X-Title`/`HTTP-Referer` updated; providers test assertion updated
 - README purged of Web Store, Discord, X, sponsor and DeepWiki links; GitHub links repointed
 - PRIVACY.md analytics/PostHog statements preserved
-- Internal identifiers (nb.* keys, nb-* classes, nb-panel port, .nanobrowser, IndexedDB name) verified unchanged
+- Internal identifiers (nb.* keys, wm-* classes, wm-panel port, .webmarker, IndexedDB name) verified unchanged
 - Upgrade fixtures left byte-for-byte unchanged
 - Repository-wide legacy-name gate passes outside the documented allowlist
 

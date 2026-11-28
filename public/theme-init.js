@@ -3,7 +3,7 @@
 (function () {
   var pref = 'system';
   try {
-    pref = localStorage.getItem('nb.theme') || 'system';
+    pref = localStorage.getItem('wm.theme') || 'system';
   } catch (e) {
     // Storage unavailable: follow the system.
   }

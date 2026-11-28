@@ -9,7 +9,7 @@
 
 Phase 4 originally verifies end-to-end agent runs on a custom tool-calling model: screenshot tool registered only when `profile.vision === true`, context management degrades gracefully when usage is null, CORS-blocked endpoints surface a distinct status-0 error and document origin allowance.
 
-**Added scope (2026-11-19):** Rebrand the product everywhere from "Nanobrowser" to **WebMarker Extensions** — user-visible strings, documentation, package/manifest metadata and external links. Internal identifiers stay unchanged so existing browser storage, CSS and messaging keep working. This is a string/metadata change, not a new capability.
+**Added scope (2026-11-19):** Rebrand the product everywhere from "WebMarker Extensions" to **WebMarker Extensions** — user-visible strings, documentation, package/manifest metadata and external links. Internal identifiers stay unchanged so existing browser storage, CSS and messaging keep working. This is a string/metadata change, not a new capability.
 
 **Added scope (2026-11-26):** Replace the extension's visual identity with the user-supplied **WebMaker logo**: toolbar/favicon icons and the UI's horizontal brand logo. Asset contents change; asset paths and filenames stay the same. This is a visual asset change, not a new capability.
 
@@ -21,7 +21,7 @@ Phase 4 originally verifies end-to-end agent runs on a custom tool-calling model
 
 **Added scope (2026-11-27, low-contrast text fix):** The user's screenshot of Settings → Providers shows labels, model chips, "Details", helper text and the "Model name" placeholder fading into the warm-gray canvas. Fix secondary text so it reads clearly on #B1ADA1. The user explicitly scoped this to contrast only — "missing Claude Code features" are to be reported as an analysis, NOT implemented here.
 
-**Out of scope:** internal identifier renames (`nb.*` storage keys, `nb-*` CSS variables/classes, `nb-panel` port name, `nb.data` message name, `.nanobrowser` gitignore entry), filename or folder renames, code behaviour changes, version bump, adding new icon sizes to the manifest, changing the logo artwork files, deleting brand image files, adding new Claude-Code-like features.
+**Out of scope:** internal identifier renames (`nb.*` storage keys, `wm-*` CSS variables/classes, `wm-panel` port name, `nb.data` message name, `.webmarker` gitignore entry), filename or folder renames, code behaviour changes, version bump, adding new icon sizes to the manifest, changing the logo artwork files, deleting brand image files, adding new Claude-Code-like features.
 
 </domain>
 
@@ -39,12 +39,12 @@ Phase 4 originally verifies end-to-end agent runs on a custom tool-calling model
 
 ### Rebrand — rename depth
 - **D-06:** Rename user-visible and documented text and metadata: HTML `<title>` tags in `entrypoints/*/index.html`, all three UI locale catalogues (`src/ui/locales/*.json`), browser manifest locale messages (`public/_locales/*/messages.json`), user-facing source strings and comments that name the product (e.g. `src/options/AboutSection.tsx`, `src/ui/links.ts`, `src/ui/protocol.ts`, `src/llm/providers.ts`), README.md, PRIVACY.md, SECURITY.md, CONTRIBUTING.md, AGENTS.md (CLAUDE.md is a link to it), `.github/` issue templates and FUNDING.yml, and `package.json` name / `pnpm zip` output name. Also rename the product name inside `.planning/` documents (PROJECT.md, ROADMAP.md, REQUIREMENTS.md, research docs and phase artifacts) — the user explicitly chose "everywhere". — **Reversibility:** reversible
-- **D-07:** Do **not** rename internal identifiers: `nb.*` storage keys (`nb.settings`, `nb.theme`, `nb.data`, etc.), `nb-*` CSS variables and utility classes, the `nb-panel` port name, the `.nanobrowser` gitignore entry, or any filename/folder name. These are not user-visible and renaming them would break stored settings/conversations or require a data migration. — **Reversibility:** one-way for stored data — changing `nb.*` keys would orphan existing users' saved settings and conversations, which have no migration path
+- **D-07:** Do **not** rename internal identifiers: `nb.*` storage keys (`nb.settings`, `nb.theme`, `nb.data`, etc.), `wm-*` CSS variables and utility classes, the `wm-panel` port name, the `.webmarker` gitignore entry, or any filename/folder name. These are not user-visible and renaming them would break stored settings/conversations or require a data migration. — **Reversibility:** one-way for stored data — changing `nb.*` keys would orphan existing users' saved settings and conversations, which have no migration path
 
 ### Rebrand — links and external references
-- **D-08:** GitHub links point to the fork: `https://github.com/bitcodeAShishcloud/webmarkerextension` (replacing `github.com/nanobrowser/nanobrowser` everywhere, including issue-template URLs, README clone instructions, SECURITY advisory link and the starter prompt in the locales). — **Reversibility:** reversible
+- **D-08:** GitHub links point to the fork: `https://github.com/bitcodeAShishcloud/webmarkerextension` (replacing `github.com/webmarker/webmarker` everywhere, including issue-template URLs, README clone instructions, SECURITY advisory link and the starter prompt in the locales). — **Reversibility:** reversible
 - **D-09:** Remove links with no fork equivalent: Chrome Web Store listing, Discord, X/Twitter, sponsor/DeepWiki badges and links. Settings → About keeps its website row, but the link becomes the fork GitHub URL and the visible label becomes `github.com/bitcodeAShishcloud/webmarkerextension`. The `websiteUrl` helper in `src/ui/links.ts` is repointed accordingly. — **Reversibility:** reversible
-- **D-10:** The upgrade-test fixtures `fixtures/upgrade/old-manifest.json` and `fixtures/upgrade/old-storage.json` keep the name "Nanobrowser" — they intentionally simulate the *old* version being upgraded from. Add a short comment or plan note explaining why, so a later reader does not "fix" them. — **Reversibility:** reversible
+- **D-10:** The upgrade-test fixtures `fixtures/upgrade/old-manifest.json` and `fixtures/upgrade/old-storage.json` keep the name "WebMarker Extensions" — they intentionally simulate the *old* version being upgraded from. Add a short comment or plan note explaining why, so a later reader does not "fix" them. — **Reversibility:** reversible
 - **D-11:** PRIVACY.md changes only the product name; the PostHog/analytics and daily-count statements remain as written because the code still contains those paths. — **Reversibility:** reversible
 
 ### Logo — placement and source (2026-11-26)
@@ -57,38 +57,38 @@ Phase 4 originally verifies end-to-end agent runs on a custom tool-calling model
 
 ### Colour theme (2026-11-26)
 - **D-18:** The colour change is added to the existing Phase 4 as another new plan (same add-on pattern as D-05 and D-12); no new phase is created. Previously shipped plans stay untouched. — **Reversibility:** reversible
-- **D-19:** User's exact target colours: background **#FFFFFF** and accent **#C15F3C** ("seminila like claude.ai"). Apply at the theme-token level in `src/ui/index.css`: make the light canvas `#FFFFFF` (`--nb-canvas` currently `#FAFBFD`; `--nb-bg` is already `#FFFFFF`) and set the terracotta accent family from `#C15F3C` (RGB 193, 95, 60). — **Reversibility:** reversible
-- **D-20:** Recolour all blue-derived brand tokens so no old blue accent survives: `--nb-accent`, `--nb-accent-strong`, `--nb-link`, `--nb-sky` and `--nb-shadow` in light and dark, plus the `accent-color` for inputs and the selection highlight. Keep `--nb-auto` amber — it is a semantic "auto mode" colour, not a brand accent. Derive lighter/darker terracotta shades for contrast; text on the white canvas must meet WCAG AA. — **Reversibility:** reversible
+- **D-19:** User's exact target colours: background **#FFFFFF** and accent **#C15F3C** ("seminila like claude.ai"). Apply at the theme-token level in `src/ui/index.css`: make the light canvas `#FFFFFF` (`--wm-canvas` currently `#FAFBFD`; `--wm-bg` is already `#FFFFFF`) and set the terracotta accent family from `#C15F3C` (RGB 193, 95, 60). — **Reversibility:** reversible
+- **D-20:** Recolour all blue-derived brand tokens so no old blue accent survives: `--wm-accent`, `--wm-accent-strong`, `--wm-link`, `--wm-sky` and `--wm-shadow` in light and dark, plus the `accent-color` for inputs and the selection highlight. Keep `--wm-auto` amber — it is a semantic "auto mode" colour, not a brand accent. Derive lighter/darker terracotta shades for contrast; text on the white canvas must meet WCAG AA. — **Reversibility:** reversible
 - **D-21:** Keep the existing dark-mode palette structure and the `color-scheme` switch; change only its accent-family tokens to terracotta so the theme remains coherent in dark mode. — **Reversibility:** reversible
 - **D-22:** Do **not** touch the logo artwork or brand images — the user explicitly chose "extension UI theme only". `public/icon-32.png`, `public/icon-128.png`, `public/brand/logo-horizontal.png`, `panel-wave.png` and `wave.jpg` stay byte-identical. — **Reversibility:** reversible
-- **D-23:** Use **#B1ADA1** (RGB 177, 173, 161) for borders and dividers — `--nb-border` in the light theme — as a soft warm gray matching the Claude.ai-like palette. Keep the dark theme's darker border token; do not use #B1ADA1 for text (insufficient contrast on white) or for surfaces. — **Reversibility:** reversible
+- **D-23:** Use **#B1ADA1** (RGB 177, 173, 161) for borders and dividers — `--wm-border` in the light theme — as a soft warm gray matching the Claude.ai-like palette. Keep the dark theme's darker border token; do not use #B1ADA1 for text (insufficient contrast on white) or for surfaces. — **Reversibility:** reversible
 
 ### All-white canvas (2026-11-26)
 - **D-24:** This change is added to the existing Phase 4 as another new plan (add-on pattern from D-05/D-12/D-18); no new phase, prior plans untouched. — **Reversibility:** reversible
-- **D-25:** **Every background becomes `#FFFFFF`** in both themes: `--nb-canvas`, `--nb-bg` and `--nb-surface` (cards) in `:root` and `.dark` are all `255 255 255`. Text stays dark (`--nb-fg` 15 27 45, muted 91 107 130) in both, so the result reads like Claude.ai — white canvas, dark text, terracotta accent. Keep `color-scheme: light` in both so native controls do not render dark against white. — **Reversibility:** reversible
-- **D-26:** Replace every blue/navy background treatment with white or a very subtle terracotta tint: `.nb-wave`, `.dark .nb-wave`, `.nb-start`, `.dark .nb-start`, `.dark .nb-field` in `src/ui/index.css`. The blue `#f6fcff` field and the `panel-wave.png`/`wave.jpg` image backgrounds must no longer produce blue areas; a faint terracotta wash is acceptable, but #FFFFFF is the base. — **Reversibility:** reversible
+- **D-25:** **Every background becomes `#FFFFFF`** in both themes: `--wm-canvas`, `--wm-bg` and `--wm-surface` (cards) in `:root` and `.dark` are all `255 255 255`. Text stays dark (`--wm-fg` 15 27 45, muted 91 107 130) in both, so the result reads like Claude.ai — white canvas, dark text, terracotta accent. Keep `color-scheme: light` in both so native controls do not render dark against white. — **Reversibility:** reversible
+- **D-26:** Replace every blue/navy background treatment with white or a very subtle terracotta tint: `.wm-wave`, `.dark .wm-wave`, `.wm-start`, `.dark .wm-start`, `.dark .wm-field` in `src/ui/index.css`. The blue `#f6fcff` field and the `panel-wave.png`/`wave.jpg` image backgrounds must no longer produce blue areas; a faint terracotta wash is acceptable, but #FFFFFF is the base. — **Reversibility:** reversible
 - **D-27:** Brand image **files** stay byte-identical (D-22 still holds) — including `panel-wave.png` and `wave.jpg`. Stop referencing them as page backgrounds rather than deleting or editing them. Logo artwork unchanged. — **Reversibility:** reversible
-- **D-28:** Keep the terracotta accent family and WCAG AA contrast from D-19/D-20; borders stay #B1ADA1. No change to `--nb-auto` amber. — **Reversibility:** reversible
+- **D-28:** Keep the terracotta accent family and WCAG AA contrast from D-19/D-20; borders stay #B1ADA1. No change to `--wm-auto` amber. — **Reversibility:** reversible
 
 ### Warm-gray canvas (2026-11-26, supersedes D-25/D-26)
 - **D-29:** This change is added to the existing Phase 4 as another new plan (add-on pattern); no new phase, prior plans untouched. — **Reversibility:** reversible
-- **D-30:** **Every background becomes `#B1ADA1`** (RGB 177, 173, 161) in both `:root` and `.dark`: `--nb-canvas`, `--nb-bg` and `--nb-surface`. This supersedes D-25's white canvas and D-26's white background rules. Dark text stays (`--nb-fg` 15 27 45 = #0F1B2D, 7.705:1 on the new canvas). `color-scheme: light` stays in both themes. — **Reversibility:** reversible
-- **D-31:** Contrast on the darker canvas requires derived shades (measured): `--nb-muted` becomes **#443E38** (68 62 56, 4.700:1); `--nb-link` becomes **#6E2E17** (110 46 23, 4.531:1) in both themes; `--nb-border` becomes **#5F5B53** (95 91 83, 3.012:1) so borders remain visible against the same-coloured canvas. Brand accent `--nb-accent` stays **#C15F3C** (193 95 60) for fills/focus only — on #B1ADA1 it measures 1.884:1 and must NOT be used as text. Use `--nb-accent-strong` #A8492D (168 73 45) only behind white text; the darker #5E2711 is available if a text shade is needed. Keep `--nb-auto` amber. — **Reversibility:** reversible
-- **D-32:** The five background rules from D-26 (`.nb-wave`, `.dark .nb-wave`, `.nb-start`, `.dark .nb-start`, `.dark .nb-field`) resolve to `background: rgb(var(--nb-canvas));` — now #B1ADA1. No image backgrounds or blue/navy/white gradients. Brand image FILES stay byte-identical per D-27. — **Reversibility:** reversible
+- **D-30:** **Every background becomes `#B1ADA1`** (RGB 177, 173, 161) in both `:root` and `.dark`: `--wm-canvas`, `--wm-bg` and `--wm-surface`. This supersedes D-25's white canvas and D-26's white background rules. Dark text stays (`--wm-fg` 15 27 45 = #0F1B2D, 7.705:1 on the new canvas). `color-scheme: light` stays in both themes. — **Reversibility:** reversible
+- **D-31:** Contrast on the darker canvas requires derived shades (measured): `--wm-muted` becomes **#443E38** (68 62 56, 4.700:1); `--wm-link` becomes **#6E2E17** (110 46 23, 4.531:1) in both themes; `--wm-border` becomes **#5F5B53** (95 91 83, 3.012:1) so borders remain visible against the same-coloured canvas. Brand accent `--wm-accent` stays **#C15F3C** (193 95 60) for fills/focus only — on #B1ADA1 it measures 1.884:1 and must NOT be used as text. Use `--wm-accent-strong` #A8492D (168 73 45) only behind white text; the darker #5E2711 is available if a text shade is needed. Keep `--wm-auto` amber. — **Reversibility:** reversible
+- **D-32:** The five background rules from D-26 (`.wm-wave`, `.dark .wm-wave`, `.wm-start`, `.dark .wm-start`, `.dark .wm-field`) resolve to `background: rgb(var(--wm-canvas));` — now #B1ADA1. No image backgrounds or blue/navy/white gradients. Brand image FILES stay byte-identical per D-27. — **Reversibility:** reversible
 - **D-33:** Keep the Claude.ai-like feel: system sans UI font, serif answers, warm gray canvas, dark text, terracotta accent. No logo or asset edits, no new dependency, no file/folder rename, no version bump, no `dist/**` hand-edits. — **Reversibility:** reversible
 
 ### Low-contrast text fix (2026-11-27)
 - **D-34:** This change is added to the existing Phase 4 as another new plan (add-on pattern); no new phase, prior plans untouched. — **Reversibility:** reversible
-- **D-35:** User chose "Muted → fg, placeholder thoda dark": raise secondary text contrast on the #B1ADA1 canvas. Change light `--nb-muted` from `68 62 56` (#443E38, 4.700:1) to **`56 51 45` (#38332D, 5.574:1)** — still clearly secondary against `--nb-fg` (#0F1B2D, 7.705:1) but comfortably legible. Apply the same change in `.dark` if its muted token is used on a light surface; otherwise keep dark as-is and state why. — **Reversibility:** reversible
-- **D-36:** Give placeholders a perceptible colour: add a global `input::placeholder, textarea::placeholder { color: rgb(var(--nb-muted)); opacity: 1; }` rule in `src/ui/index.css` (browser default placeholder grey is too faint on #B1ADA1). This covers the screenshot's "Model name" placeholder and every other input placeholder. — **Reversibility:** reversible
-- **D-37:** Do NOT switch every secondary string to full `--nb-fg` — the user rejected the "sab kuch fg" option; visual hierarchy must remain (muted is still lighter than primary text). Keep all other colour values, borders, accents and brand assets unchanged. — **Reversibility:** reversible
+- **D-35:** User chose "Muted → fg, placeholder thoda dark": raise secondary text contrast on the #B1ADA1 canvas. Change light `--wm-muted` from `68 62 56` (#443E38, 4.700:1) to **`56 51 45` (#38332D, 5.574:1)** — still clearly secondary against `--wm-fg` (#0F1B2D, 7.705:1) but comfortably legible. Apply the same change in `.dark` if its muted token is used on a light surface; otherwise keep dark as-is and state why. — **Reversibility:** reversible
+- **D-36:** Give placeholders a perceptible colour: add a global `input::placeholder, textarea::placeholder { color: rgb(var(--wm-muted)); opacity: 1; }` rule in `src/ui/index.css` (browser default placeholder grey is too faint on #B1ADA1). This covers the screenshot's "Model name" placeholder and every other input placeholder. — **Reversibility:** reversible
+- **D-37:** Do NOT switch every secondary string to full `--wm-fg` — the user rejected the "sab kuch fg" option; visual hierarchy must remain (muted is still lighter than primary text). Keep all other colour values, borders, accents and brand assets unchanged. — **Reversibility:** reversible
 - **D-38:** A written comparison of "what Claude Code has that this extension does not" may be delivered as a response/analysis only; **no feature implementation** is in scope (AGENTS.md out-of-scope list stands). — **Reversibility:** reversible
 
 ### Claude's Discretion
 - Exact casing of the package name (`webmarker-extensions` in kebab-case) and zip filename (`webmarker-extensions-<version>.zip`).
 - Keep the manifest version at `0.3.0` — no version bump as part of the rebrand.
 - Whether individual source comments that merely mention the old name are updated for consistency or left alone; visible strings and documentation must be updated.
-- Comment wording that explains why upgrade fixtures retain "Nanobrowser".
+- Comment wording that explains why upgrade fixtures retain "WebMarker Extensions".
 - Exact crop/padding and transparent-vs-solid background for the W-mark icons, and which image tooling to use — but **ask before adding a dependency** (AGENTS.md); prefer tooling already present or an agent-side image edit.
 
 ### Folded Todos
@@ -120,8 +120,8 @@ None.
 - `src/ui/protocol.ts` — comment naming the product
 
 ### Colour theme
-- `src/ui/index.css` — `:root` and `.dark` define all `--nb-*` RGB token triplets; light canvas/border/accent and dark accents change here
-- `tailwind.config.ts` — maps every `--nb-*` token to a Tailwind colour; no change expected unless a token is added
+- `src/ui/index.css` — `:root` and `.dark` define all `--wm-*` RGB token triplets; light canvas/border/accent and dark accents change here
+- `tailwind.config.ts` — maps every `--wm-*` token to a Tailwind colour; no change expected unless a token is added
 - `src/ui/components.tsx`, `src/ui/mode-menu.tsx`, `src/ui/shortcuts.tsx` — representative consumers of the accent/border tokens; read to confirm no hardcoded blue remains
 
 ### Logo and brand assets
@@ -133,7 +133,7 @@ None.
 
 ### GitHub and fixture surfaces
 - `.github/ISSUE_TEMPLATE/bug_report.yml`, `.github/ISSUE_TEMPLATE/feature_request.yml`, `.github/ISSUE_TEMPLATE/config.yml`, `.github/FUNDING.yml`
-- `fixtures/upgrade/old-manifest.json`, `fixtures/upgrade/old-storage.json` — intentionally keep "Nanobrowser"
+- `fixtures/upgrade/old-manifest.json`, `fixtures/upgrade/old-storage.json` — intentionally keep "WebMarker Extensions"
 
 ### Planning documents
 - `.planning/PROJECT.md`, `.planning/ROADMAP.md`, `.planning/REQUIREMENTS.md`, `.planning/STATE.md`

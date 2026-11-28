@@ -20,10 +20,10 @@ const PHASES: Record<Phase, MessageKey> = {
 
 const ICONS: Record<ToolRow['status'], string> = { running: '…', done: '✓', failed: '✗', skipped: '–', waiting: '!' };
 const TONES: Record<ToolRow['status'], string> = {
-  running: 'text-nb-link',
+  running: 'text-wm-link',
   done: 'text-emerald-600 dark:text-emerald-400',
   failed: 'text-red-600 dark:text-red-400',
-  skipped: 'text-nb-muted',
+  skipped: 'text-wm-muted',
   waiting: 'text-amber-600 dark:text-amber-400',
 };
 const STATUS: Partial<Record<ToolRow['status'], Parameters<typeof t>[0]>> = {
@@ -72,7 +72,7 @@ export function Activity({ rows, phase, start, end }: { rows: ToolRow[]; phase?:
   const time = elapsed((phase ? now : (end ?? start)) - start);
   const status = phase ? (
     <>
-      <SpinnerIcon size={14} className="text-nb-link motion-safe:animate-spin" />
+      <SpinnerIcon size={14} className="text-wm-link motion-safe:animate-spin" />
       <span>{t(PHASES[phase])}</span>
       <span className="tabular-nums opacity-60">{time}</span>
     </>
@@ -85,16 +85,16 @@ export function Activity({ rows, phase, start, end }: { rows: ToolRow[]; phase?:
         <button
           type="button"
           aria-expanded={open}
-          className="flex items-center gap-1.5 self-start rounded-md py-0.5 pr-1 text-left text-nb-muted transition-colors hover:text-nb-fg"
+          className="flex items-center gap-1.5 self-start rounded-md py-0.5 pr-1 text-left text-wm-muted transition-colors hover:text-wm-fg"
           onClick={() => setOpen(o => !o)}>
           {status}
           <ChevronIcon size={14} className={`transition-transform ${open ? 'rotate-90' : ''}`} />
         </button>
       ) : (
-        <div className="flex items-center gap-1.5 py-0.5 text-nb-muted">{status}</div>
+        <div className="flex items-center gap-1.5 py-0.5 text-wm-muted">{status}</div>
       )}
       {open && rows.length ? (
-        <ul className="flex flex-col gap-0.5 rounded-xl border border-nb-border bg-nb-bg px-2.5 py-1.5 text-xs shadow-sm">
+        <ul className="flex flex-col gap-0.5 rounded-xl border border-wm-border bg-wm-bg px-2.5 py-1.5 text-xs shadow-sm">
           {rows.map(row => (
             <Row key={row.toolCallId} row={row} />
           ))}
@@ -114,7 +114,7 @@ function Row({ row }: { row: ToolRow }) {
       <button
         type="button"
         aria-expanded={open}
-        className="flex items-start gap-1.5 rounded-md px-1 py-0.5 text-left hover:bg-nb-surface"
+        className="flex items-start gap-1.5 rounded-md px-1 py-0.5 text-left hover:bg-wm-surface"
         onClick={() => setOpen(o => !o)}>
         <span aria-hidden className={`w-3 shrink-0 text-center font-semibold ${TONES[row.status]}`}>
           {ICONS[row.status]}
@@ -122,7 +122,7 @@ function Row({ row }: { row: ToolRow }) {
         <span className="min-w-0 flex-1 break-words">
           {line.label}
           {[...(status ? [t(status)] : []), ...line.tags].map(tag => (
-            <span key={tag} className="ml-1 rounded-full bg-nb-surface px-1.5 text-[10px] text-nb-muted">
+            <span key={tag} className="ml-1 rounded-full bg-wm-surface px-1.5 text-[10px] text-wm-muted">
               {tag}
             </span>
           ))}
@@ -132,11 +132,11 @@ function Row({ row }: { row: ToolRow }) {
         <img
           src={row.thumbnail}
           alt={t('act.thumbnail')}
-          className="ml-5 mt-0.5 h-16 w-auto self-start rounded-md border border-nb-border"
+          className="ml-5 mt-0.5 h-16 w-auto self-start rounded-md border border-wm-border"
         />
       ) : null}
       {line.details.map(d => (
-        <span key={d} className="ml-5 text-[11px] text-nb-muted">
+        <span key={d} className="ml-5 text-[11px] text-wm-muted">
           {d}
         </span>
       ))}
@@ -154,8 +154,8 @@ function Row({ row }: { row: ToolRow }) {
 function Detail({ title, value }: { title: string; value: unknown }) {
   return (
     <div>
-      <span className="text-nb-muted">{title}</span>
-      <pre className="whitespace-pre-wrap break-words rounded-md bg-nb-surface p-1.5 font-mono text-[11px]">
+      <span className="text-wm-muted">{title}</span>
+      <pre className="whitespace-pre-wrap break-words rounded-md bg-wm-surface p-1.5 font-mono text-[11px]">
         {typeof value === 'string' ? value : JSON.stringify(value, null, 1)}
       </pre>
     </div>

@@ -36,7 +36,7 @@ function KeyboardShortcut() {
           <>
             {t('general.currentShortcut')}{' '}
             {shortcut ? (
-              <kbd className="rounded-md border border-nb-border bg-nb-surface px-2 py-0.5 font-sans text-base tracking-[0.15em] text-nb-fg">
+              <kbd className="rounded-md border border-wm-border bg-wm-surface px-2 py-0.5 font-sans text-base tracking-[0.15em] text-wm-fg">
                 {shortcut}
               </kbd>
             ) : shortcut === '' ? (

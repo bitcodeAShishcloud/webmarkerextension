@@ -8,34 +8,34 @@
  * system's sans face sets the interface and the system's serif sets answers, as in Claude in Chrome's side panel.
  */
 :root {
-  --nb-canvas: 177 173 161;
-  --nb-bg: 177 173 161;
-  --nb-fg: 15 27 45;
-  --nb-muted: 56 51 45;
-  --nb-border: 95 91 83;
-  --nb-surface: 177 173 161;
-  --nb-accent: 193 95 60;
-  --nb-accent-strong: 168 73 45;
-  --nb-sky: 217 136 100;
-  --nb-link: 110 46 23;
-  --nb-auto: 180 83 9;
-  --nb-shadow: 120 60 40;
+  --wm-canvas: 177 173 161;
+  --wm-bg: 177 173 161;
+  --wm-fg: 15 27 45;
+  --wm-muted: 56 51 45;
+  --wm-border: 95 91 83;
+  --wm-surface: 177 173 161;
+  --wm-accent: 193 95 60;
+  --wm-accent-strong: 168 73 45;
+  --wm-sky: 217 136 100;
+  --wm-link: 110 46 23;
+  --wm-auto: 180 83 9;
+  --wm-shadow: 120 60 40;
   color-scheme: light;
 }
 
 .dark {
-  --nb-canvas: 177 173 161;
-  --nb-bg: 177 173 161;
-  --nb-fg: 15 27 45;
-  --nb-muted: 56 51 45;
-  --nb-border: 95 91 83;
-  --nb-surface: 177 173 161;
-  --nb-accent: 193 95 60;
-  --nb-accent-strong: 168 73 45;
-  --nb-sky: 217 131 96;
-  --nb-link: 110 46 23;
-  --nb-auto: 251 191 36;
-  --nb-shadow: 0 8 24;
+  --wm-canvas: 177 173 161;
+  --wm-bg: 177 173 161;
+  --wm-fg: 15 27 45;
+  --wm-muted: 56 51 45;
+  --wm-border: 95 91 83;
+  --wm-surface: 177 173 161;
+  --wm-accent: 193 95 60;
+  --wm-accent-strong: 168 73 45;
+  --wm-sky: 217 131 96;
+  --wm-link: 110 46 23;
+  --wm-auto: 251 191 36;
+  --wm-shadow: 0 8 24;
   color-scheme: light;
 }
 
@@ -46,13 +46,13 @@ body,
 }
 
 body {
-  @apply bg-nb-canvas font-sans text-sm leading-normal text-nb-fg antialiased;
+  @apply bg-wm-canvas font-sans text-sm leading-normal text-wm-fg antialiased;
 }
 
 /* Checkboxes, radios and sliders in the brand's terracotta. */
 input,
 progress {
-  accent-color: rgb(var(--nb-accent));
+  accent-color: rgb(var(--wm-accent));
 }
 
 h1,
@@ -62,44 +62,44 @@ h3 {
 }
 
 ::selection {
-  @apply bg-nb-sky/30;
+  @apply bg-wm-sky/30;
 }
 
 /* Placeholders on the warm-gray canvas need an explicit token colour: Tailwind's preflight grey is too faint. */
 input::placeholder,
 textarea::placeholder {
-  color: rgb(var(--nb-muted));
+  color: rgb(var(--wm-muted));
   opacity: 1;
 }
 
 /* The decorative wave behind the welcome and microphone pages: a warm-gray #B1ADA1 field in both themes, with
    no image-backed wave. */
-.nb-wave {
-  background: rgb(var(--nb-canvas));
+.wm-wave {
+  background: rgb(var(--wm-canvas));
 }
-.dark .nb-wave {
-  background: rgb(var(--nb-canvas));
+.dark .wm-wave {
+  background: rgb(var(--wm-canvas));
 }
 
 /* The panel's new-chat page: a warm-gray #B1ADA1 field in both themes, so the quick start and the composer read
    calmly on the same canvas as the conversation, with no image-backed wave. */
-.nb-start {
-  background: rgb(var(--nb-canvas));
+.wm-start {
+  background: rgb(var(--wm-canvas));
 }
-.dark .nb-start {
-  background: rgb(var(--nb-canvas));
+.dark .wm-start {
+  background: rgb(var(--wm-canvas));
 }
 
 /* The settings page's field: the warm-gray #B1ADA1 canvas in both themes, as under the panel's conversation,
    so the forms read calmly and the page matches the panel. */
-.dark .nb-field {
-  background: rgb(var(--nb-canvas));
+.dark .wm-field {
+  background: rgb(var(--wm-canvas));
 }
 
 /* Thin, quiet scrollbars in the narrow panel. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(var(--nb-border)) transparent;
+  scrollbar-color: rgb(var(--wm-border)) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -114,62 +114,62 @@ textarea::placeholder {
 }
 
 /* An answer in the transcript: the system's serif at reading size. Code stays monospaced. */
-.nb-answer {
+.wm-answer {
   @apply font-serif text-[15px] leading-[1.45];
 }
 
-.nb-markdown {
+.wm-markdown {
   @apply break-words leading-relaxed;
 }
-.nb-answer .nb-markdown {
+.wm-answer .wm-markdown {
   @apply leading-[inherit];
 }
-.nb-markdown > * + * {
+.wm-markdown > * + * {
   @apply mt-2;
 }
-.nb-answer .nb-markdown > * + * {
+.wm-answer .wm-markdown > * + * {
   @apply mt-2.5;
 }
-.nb-markdown h1,
-.nb-markdown h2,
-.nb-markdown h3 {
+.wm-markdown h1,
+.wm-markdown h2,
+.wm-markdown h3 {
   @apply font-semibold tracking-tight;
 }
-.nb-markdown h1 {
+.wm-markdown h1 {
   @apply text-base;
 }
-.nb-markdown ul {
+.wm-markdown ul {
   @apply list-disc pl-5;
 }
-.nb-markdown ol {
+.wm-markdown ol {
   @apply list-decimal pl-5;
 }
-.nb-markdown li::marker {
-  @apply text-nb-muted;
+.wm-markdown li::marker {
+  @apply text-wm-muted;
 }
-.nb-markdown code {
-  @apply rounded bg-nb-surface px-1 font-mono text-[0.85em];
+.wm-markdown code {
+  @apply rounded bg-wm-surface px-1 font-mono text-[0.85em];
 }
-.nb-markdown pre code {
+.wm-markdown pre code {
   @apply bg-transparent p-0;
 }
-.nb-markdown blockquote {
-  @apply border-l-2 border-nb-sky pl-2 text-nb-muted;
+.wm-markdown blockquote {
+  @apply border-l-2 border-wm-sky pl-2 text-wm-muted;
 }
 /* Tables: a rounded frame, a tinted header, lines between rows only. */
-.nb-table-frame {
-  @apply overflow-x-auto rounded-lg border border-nb-border;
+.wm-table-frame {
+  @apply overflow-x-auto rounded-lg border border-wm-border;
 }
-.nb-table {
+.wm-table {
   @apply min-w-full border-collapse;
 }
-.nb-table th,
-.nb-table td {
-  @apply border-b border-nb-border px-3 py-1.5 text-left align-top;
+.wm-table th,
+.wm-table td {
+  @apply border-b border-wm-border px-3 py-1.5 text-left align-top;
 }
-.nb-table tr:last-child td {
+.wm-table tr:last-child td {
   @apply border-b-0;
 }
-.nb-table th {
-  @apply bg-nb-surface font-semibold;
+.wm-table th {
+  @apply bg-wm-surface font-semibold;
 }

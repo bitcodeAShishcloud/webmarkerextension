@@ -47,7 +47,7 @@ defineCheck({
         'Also count the words',
       );
       // The queue is in the run record too, so a worker restart would hand it back.
-      const scope = (await chrome.storage.session.get('nb.scope'))['nb.scope'] as
+      const scope = (await chrome.storage.session.get('wm.scope'))['wm.scope'] as
         { tabs: Record<string, { conversationId: string }> } | undefined;
       const stored = await getRun(scope?.tabs[id]?.conversationId ?? '');
       report.queueStored = !!stored?.steering.some(q => q.text === 'Also count the words');
@@ -102,8 +102,8 @@ defineCheck({
       await until(status, s => s === 'Done', 'done 3');
 
       // 4. The turn cap and Continue.
-      const settings = (await chrome.storage.local.get('nb.settings'))['nb.settings'] ?? {};
-      await chrome.storage.local.set({ 'nb.settings': { ...settings, turnCap: 1 } });
+      const settings = (await chrome.storage.local.get('wm.settings'))['wm.settings'] ?? {};
+      await chrome.storage.local.set({ 'wm.settings': { ...settings, turnCap: 1 } });
       await scriptReplies([
         { toolCalls: [{ name: 'read', input: {} }] },
         { toolCalls: [{ name: 'done', input: { outcome: 'partial', summary: 'Stopped at the limit.' } }] },
@@ -111,7 +111,7 @@ defineCheck({
       ]);
       await panel(id, 'type-send', { text: 'A long task' });
       report.capped = (await until(body, b => b.includes('stopped at its turn limit'), 'capped')).includes('Continue');
-      await chrome.storage.local.set({ 'nb.settings': { ...settings, turnCap: 200 } });
+      await chrome.storage.local.set({ 'wm.settings': { ...settings, turnCap: 200 } });
       await panel(id, 'click', { label: 'Continue' });
       await waitForText(id, 'Continued.');
       report.image = await chrome.tabs.captureVisibleTab(view.windowId, { format: 'png' });

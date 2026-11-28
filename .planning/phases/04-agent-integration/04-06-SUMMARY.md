@@ -9,9 +9,9 @@ requires:
     provides: "The 04-05 terracotta UI palette and byte-identical WebMaker brand assets that the all-white canvas builds on"
 provides:
   - "Pure #FFFFFF canvas, background and surfaces in both themes, with #0F1B2D dark text, #5B6B82 muted text and color-scheme: light in :root and .dark"
-  - "Dark --nb-link darkened to #A04529 (6.217:1 on white), the same AA shade as light links, so every text token meets 4.5:1 on white"
-  - "Five blue/navy wave/start/field background rules dereferenced to exactly background: rgb(var(--nb-canvas)) in source and white-based in built CSS"
-  - "Unchanged #C15F3C accent family, #B1ADA1 light border, #283A58 dark border, --nb-auto amber and every nb-* class name"
+  - "Dark --wm-link darkened to #A04529 (6.217:1 on white), the same AA shade as light links, so every text token meets 4.5:1 on white"
+  - "Five blue/navy wave/start/field background rules dereferenced to exactly background: rgb(var(--wm-canvas)) in source and white-based in built CSS"
+  - "Unchanged #C15F3C accent family, #B1ADA1 light border, #283A58 dark border, --wm-auto amber and every wm-* class name"
   - "Five brand image files byte-identical to HEAD; no config, version, dependency, behaviour or generated-output change"
 affects: [04-agent-integration, future UI-theme work]
 
@@ -25,7 +25,7 @@ actuals:
 tech-stack:
   added: []
   patterns:
-    - "Theme colours live only as --nb-* RGB triplets in src/ui/index.css; tailwind.config.ts maps token names, never values"
+    - "Theme colours live only as --wm-* RGB triplets in src/ui/index.css; tailwind.config.ts maps token names, never values"
     - "Setting all five wave/start/field rules to the same token lets the CSS minifier merge them into one selector list without semantic change"
     - "Text on a white canvas uses #A04529 links; hover-only accent-strong stays #E0916E because it is never a text colour"
 
@@ -37,10 +37,10 @@ key-files:
 
 key-decisions:
   - "D-24: added to closed Phase 4 as another new plan; all prior plans, summaries, context, verification and planning docs untouched"
-  - "D-25: --nb-canvas, --nb-bg and --nb-surface are 255 255 255 in both :root and .dark; fg/muted stay dark and color-scheme is light in both"
+  - "D-25: --wm-canvas, --wm-bg and --wm-surface are 255 255 255 in both :root and .dark; fg/muted stay dark and color-scheme is light in both"
   - "D-26: all five blue/navy background rules became the pure-white canvas token; no pale-blue field, navy gradient or wave image URL remains"
   - "D-27: panel-wave.png, wave.jpg and the three logo/icon assets stay byte-identical; only their CSS references were removed"
-  - "D-28: the 04-05 terracotta/amber/border values are retained except dark --nb-link, which D-20's contrast clause derives to the existing #A04529 AA shade"
+  - "D-28: the 04-05 terracotta/amber/border values are retained except dark --wm-link, which D-20's contrast clause derives to the existing #A04529 AA shade"
 
 patterns-established:
   - "End-to-end token proof: assert the exact triplets in both the source CSS and the rebuilt dist/assets CSS, not just in source"
@@ -91,11 +91,11 @@ status: complete
 
 ## Accomplishments
 
-- `:root --nb-surface` changed from `234 244 252` to `255 255 255`; the light canvas, background, text, muted text, border, accent family, amber and `color-scheme: light` were already compliant and left untouched.
+- `:root --wm-surface` changed from `234 244 252` to `255 255 255`; the light canvas, background, text, muted text, border, accent family, amber and `color-scheme: light` were already compliant and left untouched.
 - `.dark` now declares canvas/background/surface `255 255 255`, foreground `15 27 45`, muted `91 107 130`, link `160 69 41` (#A04529, 6.217:1 on white) and `color-scheme: light`; its border `40 58 88`, accent `193 95 60`, hover-only accent-strong `224 145 110`, sky `217 131 96`, amber `251 191 36` and shadow `0 8 24` remain at their 04-05 values.
-- The five background rules (`.nb-wave`, `.dark .nb-wave`, `.nb-start`, `.dark .nb-start`, `.dark .nb-field`) now each declare exactly `background: rgb(var(--nb-canvas));` in source and resolve to that token in the built CSS; the pale-blue field, its transparent companion, four navy hexes and both wave image URLs are gone.
+- The five background rules (`.wm-wave`, `.dark .wm-wave`, `.wm-start`, `.dark .wm-start`, `.dark .wm-field`) now each declare exactly `background: rgb(var(--wm-canvas));` in source and resolve to that token in the built CSS; the pale-blue field, its transparent companion, four navy hexes and both wave image URLs are gone.
 - The header brandbook comment and the three background comments now describe a pure white canvas with dark text in both themes and no image-backed wave; no stale navy or pale-blue wording remains.
-- The five brand image files, `tailwind.config.ts`, `wxt.config.ts`, `package.json` (0.3.0 / pnpm@10.34.7), every `nb-*` identifier and all code behaviour are byte-identical to HEAD; generated output was rebuilt, never hand-edited.
+- The five brand image files, `tailwind.config.ts`, `wxt.config.ts`, `package.json` (0.3.0 / pnpm@10.34.7), every `wm-*` identifier and all code behaviour are byte-identical to HEAD; generated output was rebuilt, never hand-edited.
 - Full suite passes: type-check, lint, 823 passing tests (4 pre-existing skips), build and zip producing `dist-zip/webmarker-extensions-0.3.0.zip`.
 
 ## Task Commits
@@ -115,8 +115,8 @@ Each task was committed atomically:
 
 ## Decisions Made
 
-- Kept dark `--nb-accent-strong: 224 145 110`: a repo-wide check confirms it is used only as `hover:bg-nb-accent-strong` behind `text-white`, never as `text-nb-accent-strong`, so a white canvas does not change its contrast basis and D-28 keeps the 04-05 value.
-- Derived dark `--nb-link` from `#E0916E` (2.487:1 on white) to the already-existing light AA shade `#A04529` (6.217:1) rather than inventing a new colour, as D-20 permits.
+- Kept dark `--wm-accent-strong: 224 145 110`: a repo-wide check confirms it is used only as `hover:bg-wm-accent-strong` behind `text-white`, never as `text-wm-accent-strong`, so a white canvas does not change its contrast basis and D-28 keeps the 04-05 value.
+- Derived dark `--wm-link` from `#E0916E` (2.487:1 on white) to the already-existing light AA shade `#A04529` (6.217:1) rather than inventing a new colour, as D-20 permits.
 - Used the pure-white form of all five background rules rather than a faint terracotta wash (which D-26 permits) so the gate could be exact and the base is unambiguously `#FFFFFF`.
 - Left `panel-wave.png` and `wave.jpg` on disk, byte-identical, merely dereferenced from CSS (D-27).
 
@@ -126,7 +126,7 @@ Each task was committed atomically:
 
 **1. [Rule 3 - Blocking] Task 2 built-CSS assertion did not account for minifier selector merging**
 - **Found during:** Task 2 verification (post-edit gate).
-- **Issue:** The plan's built-CSS check required each selector to be immediately followed by `{`. WXT/esbuild minifies adjacent rules with identical declarations into one comma-separated selector list — `.nb-wave,.dark .nb-wave,.nb-start,.dark .nb-start,.dark .nb-field{background:rgb(var(--nb-canvas))}` — so the assertion failed `built rule missing: .nb-wave` even though the built CSS was correct and stronger than required.
+- **Issue:** The plan's built-CSS check required each selector to be immediately followed by `{`. WXT/esbuild minifies adjacent rules with identical declarations into one comma-separated selector list — `.wm-wave,.dark .wm-wave,.wm-start,.dark .wm-start,.dark .wm-field{background:rgb(var(--wm-canvas))}` — so the assertion failed `built rule missing: .wm-wave` even though the built CSS was correct and stronger than required.
 - **Fix:** Adapted only the temporary gate script to match each selector as an exact member of a rule's selector list rather than as a literal prefix of `{`. Every semantic assertion was kept: byte-exact source bodies, the white base in built CSS, and zero blue/navy/image literals in both source and built CSS.
 - **Files modified:** none in the repository — the adjustment was to a throwaway verification script only (created outside the repository and deleted after use; no repo path).
 - **Verification:** `BACKGROUND_GATE_OK` after the adaptation; the verbatim Task 3 `AUDIT_GATE_OK` (which checks built literals generically, not rule shape) passed unchanged.

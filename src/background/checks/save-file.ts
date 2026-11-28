@@ -25,7 +25,7 @@ async function remove(id: number): Promise<void> {
 }
 
 function text(bytes: number): string {
-  const line = 'Nanobrowser save check, a line of text to fill the file.\n';
+  const line = 'WebMarker Extensions save check, a line of text to fill the file.\n';
   return line.repeat(Math.ceil(bytes / line.length)).slice(0, bytes);
 }
 
@@ -48,7 +48,7 @@ defineCheck({
             kind === 'blob' ? await blobUrl(content, 'text/plain') : `data:text/plain;base64,${btoa(content)}`;
           const id = await chrome.downloads.download({
             url,
-            filename: `nb-check-${kind}-${label.replace(' ', '')}.txt`,
+            filename: `wm-check-${kind}-${label.replace(' ', '')}.txt`,
             conflictAction: 'uniquify',
           });
           const item = await finish(id);
@@ -93,7 +93,7 @@ defineCheck({
     });
     try {
       // Ask mode: the card shows the file, and Save saves it.
-      await scriptReplies([save('nb-check-prices.csv'), { text: 'Saved the prices.' }]);
+      await scriptReplies([save('wm-check-prices.csv'), { text: 'Saved the prices.' }]);
       await panel(id, 'type-send', { text: 'Save the prices as CSV' });
       let card = '';
       for (let i = 0; i < 40 && !card.includes('Save this file?'); i++) {
@@ -105,7 +105,7 @@ defineCheck({
       const ask = await waitForText(id, 'Saved the prices.');
       // Auto mode: no card; the same name again gets a number.
       await panel(id, 'select', { label: 'Mode', value: 'auto' }).catch(() => undefined);
-      await scriptReplies([save('nb-check-prices.csv'), { text: 'Saved again.' }]);
+      await scriptReplies([save('wm-check-prices.csv'), { text: 'Saved again.' }]);
       await panel(id, 'type-send', { text: 'Save them again' });
       const auto = await waitForText(id, 'Saved again.');
       const modeButton = (await panel(id, 'read')).buttons ?? [];
@@ -113,13 +113,13 @@ defineCheck({
       const names = items.map(i => i?.filename.split(/[/\\]/).pop());
       const report = {
         cardShown:
-          card.includes('Save this file?') && card.includes('nb-check-prices.csv') && card.includes('kettle,49.90'),
-        savedInAsk: /Saved nb-check-prices\.csv/.test(ask.transcript),
+          card.includes('Save this file?') && card.includes('wm-check-prices.csv') && card.includes('kettle,49.90'),
+        savedInAsk: /Saved wm-check-prices\.csv/.test(ask.transcript),
         noCardInAuto: !/Save this file\?/.test(auto.body),
         numbered:
           names.length === 2 &&
-          names[0] === 'nb-check-prices.csv' &&
-          /^nb-check-prices \(\d+\)\.csv$/.test(names[1] ?? ''),
+          names[0] === 'wm-check-prices.csv' &&
+          /^wm-check-prices \(\d+\)\.csv$/.test(names[1] ?? ''),
         names,
         modeShown: modeButton.includes('Mode: Auto (Make changes on its own)'),
         image,

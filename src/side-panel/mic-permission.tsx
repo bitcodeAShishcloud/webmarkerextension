@@ -1,6 +1,6 @@
 // The microphone page: a side panel cannot show the microphone prompt, so the first press of the microphone button
 // opens this page, which asks with getUserMedia and closes once access is given. The panel tries again when it closes.
-// Ported from the current Nanobrowser's permission page.
+// Ported from the current WebMarker Extensions's permission page.
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@src/ui/index.css';
@@ -36,20 +36,20 @@ function MicPermission() {
   };
 
   return (
-    <div className="nb-wave min-h-full px-4 pt-16">
-      <main className="mx-auto flex max-w-sm flex-col items-center gap-4 rounded-2xl border border-nb-border bg-nb-bg p-8 text-center shadow-pop">
+    <div className="wm-wave min-h-full px-4 pt-16">
+      <main className="mx-auto flex max-w-sm flex-col items-center gap-4 rounded-2xl border border-wm-border bg-wm-bg p-8 text-center shadow-pop">
         <div className="flex items-center gap-2">
           <LogoMark size={40} />
-          <span className="flex size-10 items-center justify-center rounded-full bg-nb-surface text-nb-link">
+          <span className="flex size-10 items-center justify-center rounded-full bg-wm-surface text-wm-link">
             <MicIcon size={22} />
           </span>
         </div>
         <h1 className="text-lg font-semibold">{t('mic.title')}</h1>
-        <p className="text-sm text-nb-muted">{t('mic.why')}</p>
+        <p className="text-sm text-wm-muted">{t('mic.why')}</p>
         <button
           type="button"
           disabled={status === 'asking' || status === 'granted'}
-          className="rounded-lg bg-nb-accent px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-nb-accent-strong disabled:opacity-50"
+          className="rounded-lg bg-wm-accent px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-wm-accent-strong disabled:opacity-50"
           onClick={() => void ask()}>
           {status === 'granted' ? t('mic.granted') : t('mic.allow')}
         </button>

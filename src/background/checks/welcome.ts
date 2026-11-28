@@ -32,10 +32,10 @@ defineCheck({
   description: 'The readiness check in the panel, the welcome page and its local-model setup, Finish.',
   async run() {
     await fetch('http://localhost:8787/__llm/reset', { method: 'POST' });
-    const before = await chrome.storage.local.get(['nb.providers', 'nb.settings']);
+    const before = await chrome.storage.local.get(['wm.providers', 'wm.settings']);
     await chrome.storage.local.set({
-      'nb.providers': [],
-      'nb.settings': { ...DEFAULT_SETTINGS, ...(before['nb.settings'] ?? {}), defaultModel: null, onboarded: false },
+      'wm.providers': [],
+      'wm.settings': { ...DEFAULT_SETTINGS, ...(before['wm.settings'] ?? {}), defaultModel: null, onboarded: false },
     });
     const tab = await chrome.tabs.create({ url: 'about:blank', active: false });
     const view = await chrome.tabs.create({
@@ -84,9 +84,9 @@ defineCheck({
       const offWhenReady = (await page('read')).disabled ?? [];
       const laterOff = offWhenReady.includes('Set it later') && !offWhenReady.includes('Next');
       const modelImage = await chrome.tabs.captureVisibleTab(welcome.windowId, { format: 'png' });
-      const stored = await chrome.storage.local.get(['nb.providers', 'nb.settings']);
-      const providers = (stored['nb.providers'] ?? []) as ProviderConfig[];
-      const settings = stored['nb.settings'] as typeof DEFAULT_SETTINGS;
+      const stored = await chrome.storage.local.get(['wm.providers', 'wm.settings']);
+      const providers = (stored['wm.providers'] ?? []) as ProviderConfig[];
+      const settings = stored['wm.settings'] as typeof DEFAULT_SETTINGS;
       // Next and Back keep the chosen server and model.
       await page('click', { label: 'Next' });
       await bodyWith('Start with sites you know');
@@ -100,7 +100,7 @@ defineCheck({
       const tipsImage = await chrome.tabs.captureVisibleTab(welcome.windowId, { format: 'png' });
       await page('click', { label: 'Open the panel' });
       await sleep(400);
-      const onboarded = ((await chrome.storage.local.get('nb.settings'))['nb.settings'] as typeof DEFAULT_SETTINGS)
+      const onboarded = ((await chrome.storage.local.get('wm.settings'))['wm.settings'] as typeof DEFAULT_SETTINGS)
         .onboarded;
       const report = {
         settingsOpened,
@@ -144,8 +144,8 @@ defineCheck({
     } finally {
       await chrome.tabs.remove(welcome.id!).catch(() => undefined);
       await chrome.storage.local.set({
-        'nb.providers': before['nb.providers'] ?? [],
-        'nb.settings': before['nb.settings'] ?? DEFAULT_SETTINGS,
+        'wm.providers': before['wm.providers'] ?? [],
+        'wm.settings': before['wm.settings'] ?? DEFAULT_SETTINGS,
       });
     }
   },

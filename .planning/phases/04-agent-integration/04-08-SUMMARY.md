@@ -9,10 +9,10 @@ requires:
   - phase: 04-agent-integration
     provides: "Warm-gray #B1ADA1 canvas and terracotta token baseline from add-on 04-07, which this plan darkens for legibility"
 provides:
-  - "Light and dark --nb-muted = 56 51 45 (#38332D, 5.574:1 on #B1ADA1); --nb-fg stays 15 27 45 (7.705:1)"
-  - "One global input::placeholder/textarea::placeholder rule using rgb(var(--nb-muted)) with opacity 1, overriding Tailwind preflight grey"
+  - "Light and dark --wm-muted = 56 51 45 (#38332D, 5.574:1 on #B1ADA1); --wm-fg stays 15 27 45 (7.705:1)"
+  - "One global input::placeholder/textarea::placeholder rule using rgb(var(--wm-muted)) with opacity 1, overriding Tailwind preflight grey"
 affects:
-  - "Any future UI work touching secondary text, input placeholders or the --nb-muted token"
+  - "Any future UI work touching secondary text, input placeholders or the --wm-muted token"
 
 # Actuals (#2632) — chars/4 over the realized diff, never a harness token count.
 actuals:
@@ -24,7 +24,7 @@ actuals:
 tech-stack:
   added: []
   patterns:
-    - "Token-driven CSS: rgb(var(--nb-*)) declarations flow through Tailwind's token(name) mapping, so no class name or config edit is needed"
+    - "Token-driven CSS: rgb(var(--wm-*)) declarations flow through Tailwind's token(name) mapping, so no class name or config edit is needed"
 
 key-files:
   created: []
@@ -32,10 +32,10 @@ key-files:
     - src/ui/index.css
 
 key-decisions:
-  - "D-35: both light and dark --nb-muted go from 68 62 56 (#443E38, 4.700:1) to 56 51 45 (#38332D, 5.574:1); --nb-fg stays 15 27 45 (7.705:1) so muted remains lighter than primary text but darker than the old shade"
-  - "D-36: one global input/textarea ::placeholder rule after @tailwind base uses color: rgb(var(--nb-muted)) with opacity: 1 to beat Tailwind's faint #9ca3af preflight grey, covering the screenshot's 'Model name' placeholder and every other one"
+  - "D-35: both light and dark --wm-muted go from 68 62 56 (#443E38, 4.700:1) to 56 51 45 (#38332D, 5.574:1); --wm-fg stays 15 27 45 (7.705:1) so muted remains lighter than primary text but darker than the old shade"
+  - "D-36: one global input/textarea ::placeholder rule after @tailwind base uses color: rgb(var(--wm-muted)) with opacity: 1 to beat Tailwind's faint #9ca3af preflight grey, covering the screenshot's 'Model name' placeholder and every other one"
   - "Dark reconciliation: D-30 made .dark resolve canvas/surface to the same light #B1ADA1 surface, so dark muted takes the same neutral; the legacy 148 166 192 (#94A6C0, 1.1046:1) is absent and must not return"
-  - "D-37/D-38: no secondary string was promoted to --nb-fg and no other colour, border, accent, token name, class name, brand asset, config, dependency, version or behaviour changed; the Claude Code comparison stays analysis-only"
+  - "D-37/D-38: no secondary string was promoted to --wm-fg and no other colour, border, accent, token name, class name, brand asset, config, dependency, version or behaviour changed; the Claude Code comparison stays analysis-only"
   - "D-34 add-on shape: this executor changed only src/ui/index.css; the ROADMAP 04-08 line and 7/8 counts were already pre-committed by the planner, and STATE.md was left untouched per orchestrator instruction"
 
 patterns-established:
@@ -81,8 +81,8 @@ status: complete
 
 ## Accomplishments
 
-- Light and dark `--nb-muted` changed from `68 62 56` to `56 51 45`: 5.574:1 on #B1ADA1 (AA), up from 4.700:1, while `--nb-fg` stays at 7.705:1 and the fg < new-muted < old-muted luminance order is proven.
-- One global `input::placeholder, textarea::placeholder { color: rgb(var(--nb-muted)); opacity: 1; }` rule added after `@tailwind base`, so the token colour wins over Tailwind preflight's faint `#9ca3af` grey in built CSS.
+- Light and dark `--wm-muted` changed from `68 62 56` to `56 51 45`: 5.574:1 on #B1ADA1 (AA), up from 4.700:1, while `--wm-fg` stays at 7.705:1 and the fg < new-muted < old-muted luminance order is proven.
+- One global `input::placeholder, textarea::placeholder { color: rgb(var(--wm-muted)); opacity: 1; }` rule added after `@tailwind base`, so the token colour wins over Tailwind preflight's faint `#9ca3af` grey in built CSS.
 - Header brandbook comment updated to `#38332D muted text (5.574:1)` for documentation consistency; every other token triplet, `color-scheme: light`, all five background rules, `tailwind.config.ts`, brand assets and `package.json` are byte-identical.
 - Full suite green: type-check, ESLint, 823 passing tests (74 files, 1 skipped file), production build and `dist-zip/webmarker-extensions-0.3.0.zip`.
 
@@ -99,11 +99,11 @@ Each task's verification gate was run before the commit:
 ## Files Created/Modified
 
 - `.planning/phases/04-agent-integration/04-08-SUMMARY.md` — created: this execution record.
-- `src/ui/index.css` — modified: two `--nb-muted` triplets, the brandbook header phrase and one global placeholder rule (`4182313`).
+- `src/ui/index.css` — modified: two `--wm-muted` triplets, the brandbook header phrase and one global placeholder rule (`4182313`).
 
 ## Decisions Made
 
-- Applied D-35's exact `56 51 45` to both themes and kept `--nb-fg` untouched, rejecting the "sab kuch fg" alternative so hierarchy survives (D-37).
+- Applied D-35's exact `56 51 45` to both themes and kept `--wm-fg` untouched, rejecting the "sab kuch fg" alternative so hierarchy survives (D-37).
 - Reconciled `.dark` on the light #B1ADA1 canvas rather than leaving it at the old value; confirmed the older blue-era `148 166 192` (#94A6C0, 1.1046:1) is absent from the stylesheet.
 - Used a single global placeholder rule with `opacity: 1` (no `!important`, no selector expansion, no per-component colour) so the cascade override is deterministic after `@tailwind base`.
 - Ran the verification with Node 24 direct binaries because system Node v22 fails the `>=24.22.1` engine-strict check; no dependency was installed or changed.
@@ -114,7 +114,7 @@ Each task's verification gate was run before the commit:
 
 **1. Single code commit instead of one commit per task**
 - **Found during:** Task 3 verification design.
-- **Issue:** Task 3's `AUDIT_GATE_OK` reconstructs the expected stylesheet from the committed baseline version of `src/ui/index.css` and asserts that this baseline still contains exactly two `--nb-muted: 68 62 56;` declarations. Committing the edit during Task 1 would change that baseline and make the gate fail with "HEAD muted baseline unexpected".
+- **Issue:** Task 3's `AUDIT_GATE_OK` reconstructs the expected stylesheet from the committed baseline version of `src/ui/index.css` and asserts that this baseline still contains exactly two `--wm-muted: 68 62 56;` declarations. Committing the edit during Task 1 would change that baseline and make the gate fail with "HEAD muted baseline unexpected".
 - **Fix:** All three gates were executed against the working-tree change while HEAD stayed at the planner's baseline (`695909f`); the single substantive edit was then committed as `4182313`. Tasks 2 and 3 were pure audits with no file edits, so there was nothing further to commit atomically.
 - **Impact:** No file or behaviour difference from the plan; only commit granularity differs. The orchestrator's "commit per task" instruction could not be combined with the plan's mandated HEAD-baseline gate.
 
@@ -129,7 +129,7 @@ Each task's verification gate was run before the commit:
 ## Issues Encountered
 
 - `pnpm` scripts are blocked by engine-strict on system Node v22.17.0 (engines require `>=24.22.1`). Used the plan's documented fallback: direct Node 24 binaries (`C:/Users/shesh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`, reporting v24.14.0) against `tsc`, `eslint`, `vitest` and `wxt`.
-- The first scripted build invocation left stale hashed CSS in `dist/assets` (still `68 62 56`), so gate 1 initially failed with "built CSS missing new --nb-muted token". Re-running `wxt build` directly regenerated `icons-EBpUy0lt.css` with `56 51 45`; the gate then passed. No source change was involved and generated output was rebuilt, never hand-edited.
+- The first scripted build invocation left stale hashed CSS in `dist/assets` (still `68 62 56`), so gate 1 initially failed with "built CSS missing new --wm-muted token". Re-running `wxt build` directly regenerated `icons-EBpUy0lt.css` with `56 51 45`; the gate then passed. No source change was involved and generated output was rebuilt, never hand-edited.
 
 ## User Setup Required
 

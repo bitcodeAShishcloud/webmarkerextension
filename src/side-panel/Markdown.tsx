@@ -78,7 +78,7 @@ function RemoteImage({ src, alt }: { src: string; alt: string }) {
   return (
     <button
       type="button"
-      className="rounded border border-dashed border-nb-border px-2 py-1 font-sans text-xs text-nb-muted hover:bg-nb-surface"
+      className="rounded border border-dashed border-wm-border px-2 py-1 font-sans text-xs text-wm-muted hover:bg-wm-surface"
       onClick={() => setShown(true)}>
       {t('markdown.showImage', { host: linkHost(src) })}
       {alt ? ` · ${alt}` : ''}
@@ -91,7 +91,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <button
       type="button"
-      className="rounded px-1.5 py-0.5 font-sans text-xs text-nb-muted hover:bg-nb-surface"
+      className="rounded px-1.5 py-0.5 font-sans text-xs text-wm-muted hover:bg-wm-surface"
       onClick={() => {
         void navigator.clipboard.writeText(text).then(() => {
           setCopied(true);
@@ -126,8 +126,8 @@ function Table({ children }: { children?: ReactNode }) {
   };
   return (
     <div className="my-2">
-      <div className="nb-table-frame">
-        <table ref={setNode} className="nb-table">
+      <div className="wm-table-frame">
+        <table ref={setNode} className="wm-table">
           {children}
         </table>
       </div>
@@ -140,7 +140,7 @@ function Table({ children }: { children?: ReactNode }) {
         />
         <button
           type="button"
-          className="rounded px-1.5 py-0.5 font-sans text-xs text-nb-muted hover:bg-nb-surface"
+          className="rounded px-1.5 py-0.5 font-sans text-xs text-wm-muted hover:bg-wm-surface"
           onClick={save}>
           {t('markdown.saveCsv')}
         </button>
@@ -159,13 +159,13 @@ const components: Components = {
       <a
         href={safe}
         rel="noopener noreferrer"
-        className="text-nb-link underline decoration-nb-link/40 underline-offset-2 hover:decoration-nb-link"
+        className="text-wm-link underline decoration-wm-link/40 underline-offset-2 hover:decoration-wm-link"
         onClick={e => {
           e.preventDefault();
           openOutside(safe);
         }}>
         {children}
-        {host && !textNamesHost(text, host) ? <span className="text-nb-muted"> ({host})</span> : null}
+        {host && !textNamesHost(text, host) ? <span className="text-wm-muted"> ({host})</span> : null}
       </a>
     );
   },
@@ -178,7 +178,7 @@ const components: Components = {
     const code = textOf(children);
     return (
       <div className="group relative my-2">
-        <pre className="overflow-x-auto rounded-lg border border-nb-border bg-nb-surface/60 p-3 text-xs">
+        <pre className="overflow-x-auto rounded-lg border border-wm-border bg-wm-surface/60 p-3 text-xs">
           {children}
         </pre>
         <div className="absolute right-1 top-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
@@ -199,7 +199,7 @@ const schema = {
 
 export function Markdown({ text }: { text: string }) {
   return (
-    <div className="nb-markdown">
+    <div className="wm-markdown">
       <ReactMarkdown
         skipHtml
         remarkPlugins={[remarkGfm]}

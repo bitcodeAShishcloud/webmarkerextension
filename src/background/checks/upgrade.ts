@@ -19,7 +19,7 @@ import { defineCheck } from './registry';
 import { sleep, waitForLoad } from './helpers';
 import { panel } from './panel-chat';
 
-const NB_KEYS = ['nb.providers', 'nb.keys', 'nb.settings', 'nb.siteRules', UPGRADE_KEY, WHATS_NEW_KEY];
+const NB_KEYS = ['wm.providers', 'wm.keys', 'wm.settings', 'wm.siteRules', UPGRADE_KEY, WHATS_NEW_KEY];
 const CARD = "What's new in WebMarker Extensions 0.3";
 // The quick start's first fixed starter.
 const STARTER = 'Summarize this page';
@@ -164,9 +164,9 @@ defineCheck({
       return {
         record,
         shortcuts,
-        siteRules: Object.keys(afterSecond['nb.siteRules'] as object),
-        providers: (afterSecond['nb.providers'] as Array<{ id: string }>).map(p => p.id),
-        defaultModel: (afterSecond['nb.settings'] as { defaultModel?: unknown }).defaultModel,
+        siteRules: Object.keys(afterSecond['wm.siteRules'] as object),
+        providers: (afterSecond['wm.providers'] as Array<{ id: string }>).map(p => p.id),
+        defaultModel: (afterSecond['wm.settings'] as { defaultModel?: unknown }).defaultModel,
         download: download?.filename ?? (canSeeDownloads ? null : 'not checked without the downloads permission'),
         allowLine: !allAllowed,
         images: { card: cardImage },

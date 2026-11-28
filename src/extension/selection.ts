@@ -3,7 +3,7 @@
 import { PANEL_PATH } from './panel';
 import type { RunManager } from './run-manager';
 
-const MENU_ID = 'nb-ask-selection';
+const MENU_ID = 'wm-ask-selection';
 
 export function listenForSelections(manager: RunManager): void {
   chrome.runtime.onInstalled.addListener(() => {

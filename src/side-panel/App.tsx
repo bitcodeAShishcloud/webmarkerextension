@@ -257,7 +257,7 @@ export function App() {
       const mod = e.ctrlKey || e.metaKey;
       if (mod && !e.shiftKey && e.key === '/') {
         e.preventDefault();
-        document.querySelector<HTMLTextAreaElement>('#nb-composer-input')?.focus();
+        document.querySelector<HTMLTextAreaElement>('#wm-composer-input')?.focus();
         return;
       }
       if (mod && e.shiftKey && e.key.toLowerCase() === 'p') {
@@ -360,10 +360,10 @@ export function App() {
   const empty = !state.entries.length && !state.streaming;
 
   return (
-    <div className={`flex h-full flex-col${empty && state.loaded ? ' nb-start' : ''}`}>
+    <div className={`flex h-full flex-col${empty && state.loaded ? ' wm-start' : ''}`}>
       {/* The header has no field of its own, so it is part of the panel; a line under it only above a conversation. */}
       <header
-        className={`flex items-center gap-1 border-b px-2 py-1.5 ${empty && state.loaded ? 'border-transparent' : 'border-nb-border/60'}`}>
+        className={`flex items-center gap-1 border-b px-2 py-1.5 ${empty && state.loaded ? 'border-transparent' : 'border-wm-border/60'}`}>
         {/* The mark opens the website in a new tab. */}
         <a
           href={websiteUrl('/', 'side-panel')}
@@ -371,7 +371,7 @@ export function App() {
           rel="noreferrer"
           title={t('panel.website')}
           aria-label={t('panel.website')}
-          className="ml-1 flex shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent">
+          className="ml-1 flex shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent">
           <LogoMark size={20} />
         </a>
         {/* The title is for screen readers only; the header shows the mark and three buttons. */}
@@ -429,9 +429,9 @@ export function App() {
           <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
             {state.loaded ? <LogoMark size={40} /> : null}
             {state.loaded ? (
-              <p className="max-w-xs text-[24px] font-normal leading-tight text-nb-fg">{t('panel.empty')}</p>
+              <p className="max-w-xs text-[24px] font-normal leading-tight text-wm-fg">{t('panel.empty')}</p>
             ) : (
-              <p className="text-sm text-nb-muted">{t('panel.loading')}</p>
+              <p className="text-sm text-wm-muted">{t('panel.loading')}</p>
             )}
           </div>
           {/* With no model, the no-model card above the composer takes the quick start's place. */}
@@ -444,7 +444,7 @@ export function App() {
                     type="button"
                     title={s.title}
                     disabled={!model}
-                    className="max-w-full truncate rounded-full border border-nb-border/60 bg-nb-bg px-4 py-2 text-[15px] text-nb-fg shadow-sm transition-colors hover:bg-nb-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent disabled:opacity-40"
+                    className="max-w-full truncate rounded-full border border-wm-border/60 bg-wm-bg px-4 py-2 text-[15px] text-wm-fg shadow-sm transition-colors hover:bg-wm-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent disabled:opacity-40"
                     onClick={s.run}>
                     {s.label}
                   </button>
@@ -620,7 +620,7 @@ function IconButton({
       title={title ?? label}
       aria-label={label}
       disabled={disabled}
-      className="flex size-7 items-center justify-center rounded-lg text-nb-muted transition-colors hover:bg-nb-surface hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-nb-muted"
+      className="flex size-7 items-center justify-center rounded-lg text-wm-muted transition-colors hover:bg-wm-surface hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-wm-muted"
       onClick={onClick}>
       {children}
     </button>

@@ -47,11 +47,11 @@ export function HistoryDrawer({
             e.preventDefault();
             (e.currentTarget as HTMLElement).querySelector<HTMLInputElement>('input[type="search"]')?.focus();
           }}
-          className="fixed inset-0 flex flex-col gap-3 bg-nb-canvas px-4 pb-3 pt-4 focus:outline-none">
+          className="fixed inset-0 flex flex-col gap-3 bg-wm-canvas px-4 pb-3 pt-4 focus:outline-none">
           <div className="flex items-center gap-2 pl-1">
             <Dialog.Title className="flex-1 text-2xl font-semibold tracking-tight">{t('history.heading')}</Dialog.Title>
             <Dialog.Close
-              className="flex size-8 items-center justify-center rounded-lg text-nb-muted hover:bg-nb-surface hover:text-nb-fg"
+              className="flex size-8 items-center justify-center rounded-lg text-wm-muted hover:bg-wm-surface hover:text-wm-fg"
               aria-label={t('common.close')}>
               <CloseIcon size={18} />
             </Dialog.Close>
@@ -62,11 +62,11 @@ export function HistoryDrawer({
             value={query}
             placeholder={t('history.search')}
             aria-label={t('history.search')}
-            className="rounded-lg border border-nb-border bg-nb-bg px-2.5 py-1.5 text-sm placeholder:text-nb-muted focus:border-nb-accent focus:outline-none focus:ring-2 focus:ring-nb-accent/25"
+            className="rounded-lg border border-wm-border bg-wm-bg px-2.5 py-1.5 text-sm placeholder:text-wm-muted focus:border-wm-accent focus:outline-none focus:ring-2 focus:ring-wm-accent/25"
             onChange={e => setQuery(e.target.value)}
           />
           <ul className="-mx-1 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-1 pb-1">
-            {items.length === 0 ? <li className="p-2 text-xs text-nb-muted">{t('history.empty')}</li> : null}
+            {items.length === 0 ? <li className="p-2 text-xs text-wm-muted">{t('history.empty')}</li> : null}
             {items.map(item => (
               <HistoryRow
                 key={item.id}
@@ -88,7 +88,7 @@ export function HistoryDrawer({
 
 /** A run's status beside the date, when it is one to notice: working in terracotta, needs you in amber, never red. */
 function statusClass(status: ConversationSummary['status']): string {
-  if (status === 'running') return 'text-nb-link';
+  if (status === 'running') return 'text-wm-link';
   if (status === 'awaiting_user' || status === 'interrupted') return 'text-amber-700 dark:text-amber-300';
   return '';
 }
@@ -148,7 +148,7 @@ function HistoryRow({
             autoFocus
             value={title}
             aria-label={t('history.rename')}
-            className="min-w-0 flex-1 rounded-lg border border-nb-border bg-nb-bg px-2 py-1 text-sm focus:border-nb-accent focus:outline-none focus:ring-2 focus:ring-nb-accent/25"
+            className="min-w-0 flex-1 rounded-lg border border-wm-border bg-wm-bg px-2 py-1 text-sm focus:border-wm-accent focus:outline-none focus:ring-2 focus:ring-wm-accent/25"
             onChange={e => setTitle(e.target.value)}
             onKeyDown={e => {
               if (e.key === 'Escape') {
@@ -157,7 +157,7 @@ function HistoryRow({
               }
             }}
           />
-          <button type="submit" className="rounded-lg px-2 text-xs font-medium text-nb-link hover:bg-nb-surface">
+          <button type="submit" className="rounded-lg px-2 text-xs font-medium text-wm-link hover:bg-wm-surface">
             {t('common.save')}
           </button>
         </form>
@@ -167,15 +167,15 @@ function HistoryRow({
 
   return (
     <li
-      className={`group flex items-center gap-1 rounded-xl border bg-nb-bg/80 pr-2 shadow-sm transition-colors hover:border-nb-accent/30 hover:bg-nb-bg ${current ? 'border-nb-accent/40' : 'border-nb-border/60'}`}>
+      className={`group flex items-center gap-1 rounded-xl border bg-wm-bg/80 pr-2 shadow-sm transition-colors hover:border-wm-accent/30 hover:bg-wm-bg ${current ? 'border-wm-accent/40' : 'border-wm-border/60'}`}>
       <button
         type="button"
         className="flex min-w-0 flex-1 flex-col gap-1 py-3 pl-4 text-left"
         title={new Date(item.updatedAt).toLocaleString()}
         aria-current={current || undefined}
         onClick={onOpen}>
-        <span className="w-full truncate text-[15px] text-nb-fg">{item.title || t('history.untitled')}</span>
-        <span className="text-[13px] text-nb-muted">
+        <span className="w-full truncate text-[15px] text-wm-fg">{item.title || t('history.untitled')}</span>
+        <span className="text-[13px] text-wm-muted">
           {day(item.updatedAt)}
           {status ? <span className={statusClass(item.status)}> · {status}</span> : null}
         </span>
@@ -193,7 +193,7 @@ function HistoryRow({
               onClick={() => onDelete(true, remember)}>
               {t('history.closeTabs')}
             </button>
-            <button type="button" className="rounded px-1 hover:bg-nb-bg" onClick={() => onDelete(false, remember)}>
+            <button type="button" className="rounded px-1 hover:bg-wm-bg" onClick={() => onDelete(false, remember)}>
               {t('history.keepTabs')}
             </button>
           </span>
@@ -211,15 +211,15 @@ function HistoryRow({
             onClick={() => onDelete(agentTabsOnEnd === 'close', false)}>
             {t('history.confirmDelete')}
           </button>
-          <button type="button" className="rounded px-1 hover:bg-nb-bg" onClick={() => setConfirming(false)}>
+          <button type="button" className="rounded px-1 hover:bg-wm-bg" onClick={() => setConfirming(false)}>
             {t('common.cancel')}
           </button>
         </span>
       ) : (
-        <span className="flex gap-0.5 text-nb-muted opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
+        <span className="flex gap-0.5 text-wm-muted opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
           <button
             type="button"
-            className="rounded-md p-1 hover:bg-nb-surface hover:text-nb-fg"
+            className="rounded-md p-1 hover:bg-wm-surface hover:text-wm-fg"
             aria-label={t('history.rename')}
             title={t('history.rename')}
             onClick={() => {
@@ -230,7 +230,7 @@ function HistoryRow({
           </button>
           <button
             type="button"
-            className="rounded-md p-1 hover:bg-nb-surface hover:text-nb-fg"
+            className="rounded-md p-1 hover:bg-wm-surface hover:text-wm-fg"
             aria-label={t('history.export')}
             title={t('history.export')}
             onClick={onExport}>
@@ -238,7 +238,7 @@ function HistoryRow({
           </button>
           <button
             type="button"
-            className="rounded-md p-1 hover:bg-nb-surface hover:text-nb-fg"
+            className="rounded-md p-1 hover:bg-wm-surface hover:text-wm-fg"
             aria-label={t('history.delete')}
             title={t('history.delete')}
             onClick={() => setConfirming(true)}>

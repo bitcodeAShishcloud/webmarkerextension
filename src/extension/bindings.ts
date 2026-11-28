@@ -6,7 +6,7 @@ import type { RunStatus } from '@src/store/types';
 import type { ScopeTab } from '@src/ui/protocol';
 import { PANEL_PATH } from './panel';
 
-const KEY = 'nb.scope';
+const KEY = 'wm.scope';
 
 interface ScopeState {
   tabs: Record<string, { conversationId: string; origin: ScopeTab['origin'] }>;

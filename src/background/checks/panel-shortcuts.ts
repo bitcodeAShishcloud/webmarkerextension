@@ -32,9 +32,9 @@ defineCheck({
   async run() {
     await seedFixtureModel();
     for (const s of await listShortcuts()) await deleteShortcut(s.id);
-    const rulesBefore = (await chrome.storage.local.get('nb.siteRules'))['nb.siteRules'] ?? {};
+    const rulesBefore = (await chrome.storage.local.get('wm.siteRules'))['wm.siteRules'] ?? {};
     await chrome.storage.local.set({
-      'nb.siteRules': { ...rulesBefore, '127.0.0.1:8787': { rule: 'block', setAt: new Date().toISOString() } },
+      'wm.siteRules': { ...rulesBefore, '127.0.0.1:8787': { rule: 'block', setAt: new Date().toISOString() } },
     });
     const startUrl = `${FIXTURE_ORIGIN}/c-states.html`;
     await saveShortcut({
@@ -80,7 +80,7 @@ defineCheck({
       const after = await waitForText(id, 'Kq7Answer', 20_000);
       const tab = await chrome.tabs.get(id);
       const userText = await lastUserText();
-      const scope = (await chrome.storage.session.get('nb.scope'))['nb.scope'] as
+      const scope = (await chrome.storage.session.get('wm.scope'))['wm.scope'] as
         { tabs: Record<string, { conversationId: string }> } | undefined;
       const conversation = await getConversation(scope?.tabs[id]?.conversationId ?? '');
       const image = await chrome.tabs.captureVisibleTab(view.windowId, { format: 'png' });
@@ -133,7 +133,7 @@ defineCheck({
       }
       return report;
     } finally {
-      await chrome.storage.local.set({ 'nb.siteRules': rulesBefore });
+      await chrome.storage.local.set({ 'wm.siteRules': rulesBefore });
       for (const s of await listShortcuts()) await deleteShortcut(s.id);
       await chrome.tabs.remove(view.id!).catch(() => undefined);
       await chrome.tabs.remove(page.id!).catch(() => undefined);

@@ -1,4 +1,4 @@
-// The first run: the welcome page, opened when the extension is installed. Three steps: what Nanobrowser does with a
+// The first run: the welcome page, opened when the extension is installed. Three steps: what WebMarker Extensions does with a
 // coach mark for Chrome's pin button; choosing a model (local or cloud, or Set it later); and three tips for safe use,
 // with a row that allows the browser features.
 // It uses Settings' type and cards, with the logo above the title.
@@ -49,7 +49,7 @@ export function Welcome() {
   };
 
   return (
-    <div className="nb-wave min-h-full">
+    <div className="wm-wave min-h-full">
       <div className="mx-auto flex min-h-full max-w-2xl flex-col gap-6 p-6 sm:pt-12">
         <Logo height={30} className="self-start" />
         <h1 className="font-serif text-[28px] font-normal leading-tight">{t('welcome.title')}</h1>
@@ -59,7 +59,7 @@ export function Welcome() {
               key={label}
               aria-current={i === step ? 'step' : undefined}
               // Not clickable: the open step on a white pill with a soft terracotta ring and terracotta text.
-              className={`rounded-lg px-3 py-2 text-[15px] ${i === step ? 'bg-nb-bg font-medium text-nb-link ring-1 ring-nb-accent/30' : 'text-nb-muted'}`}>
+              className={`rounded-lg px-3 py-2 text-[15px] ${i === step ? 'bg-wm-bg font-medium text-wm-link ring-1 ring-wm-accent/30' : 'text-wm-muted'}`}>
               {i + 1}. {t(label)}
             </li>
           ))}
@@ -148,7 +148,7 @@ function WelcomeStep() {
       {pinned ? null : (
         <div
           role="note"
-          className="fixed right-4 top-2 z-10 flex max-w-xs items-start gap-2 rounded-xl border border-nb-accent bg-nb-bg p-3 text-sm shadow-pop">
+          className="fixed right-4 top-2 z-10 flex max-w-xs items-start gap-2 rounded-xl border border-wm-accent bg-wm-bg p-3 text-sm shadow-pop">
           <span className="motion-safe:animate-bounce" aria-hidden>
             ↗
           </span>
@@ -178,10 +178,10 @@ function ModelStep() {
             type="button"
             role="radio"
             aria-checked={choice === o.id}
-            className={`flex flex-col gap-1 rounded-xl border bg-nb-bg px-5 py-4 text-left transition-colors ${choice === o.id ? 'border-nb-accent ring-2 ring-nb-accent/20' : 'border-nb-border hover:border-nb-accent/40'}`}
+            className={`flex flex-col gap-1 rounded-xl border bg-wm-bg px-5 py-4 text-left transition-colors ${choice === o.id ? 'border-wm-accent ring-2 ring-wm-accent/20' : 'border-wm-border hover:border-wm-accent/40'}`}
             onClick={() => setChoice(o.id)}>
             <span className="text-base">{t(o.label)}</span>
-            <span className="text-sm leading-relaxed text-nb-muted">{t(o.hint)}</span>
+            <span className="text-sm leading-relaxed text-wm-muted">{t(o.hint)}</span>
           </button>
         ))}
       </div>
@@ -389,9 +389,9 @@ function TipsStep() {
       <p>{t('tips.intro')}</p>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {TIPS.map(tip => (
-          <li key={tip.title} className="flex flex-col gap-1 rounded-xl border border-nb-border bg-nb-bg px-5 py-4">
+          <li key={tip.title} className="flex flex-col gap-1 rounded-xl border border-wm-border bg-wm-bg px-5 py-4">
             <h3 className="text-base font-semibold">{t(tip.title)}</h3>
-            <p className="text-sm leading-relaxed text-nb-muted">{t(tip.body)}</p>
+            <p className="text-sm leading-relaxed text-wm-muted">{t(tip.body)}</p>
           </li>
         ))}
       </ul>

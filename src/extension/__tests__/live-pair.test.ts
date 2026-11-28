@@ -113,11 +113,11 @@ describe('settings', () => {
 });
 
 describe('the live pair', () => {
-  it('is kept under nb.live.<id> in storage.session and removed with the conversation', async () => {
+  it('is kept under wm.live.<id> in storage.session and removed with the conversation', async () => {
     const { session } = fakeChrome();
     const pair = { model: { providerId: 'a', model: 'claude-sonnet-5-5' }, reasoning: 'high' as const };
     await setLive('c1', pair);
-    expect(session['nb.live.c1']).toEqual(pair);
+    expect(session['wm.live.c1']).toEqual(pair);
     expect(await getLive('c1')).toEqual(pair);
     await removeLive('c1');
     expect(await getLive('c1')).toBeUndefined();
@@ -125,8 +125,8 @@ describe('the live pair', () => {
 
   it('a run uses the key, then a pair made from the settings', async () => {
     fakeChrome({
-      'nb.settings': settings({ defaultModel: { providerId: 'a', model: 'claude-sonnet-5-5' }, reasoning: 'medium' }),
-      'nb.providers': PROVIDERS,
+      'wm.settings': settings({ defaultModel: { providerId: 'a', model: 'claude-sonnet-5-5' }, reasoning: 'medium' }),
+      'wm.providers': PROVIDERS,
     });
     // No key: the setting's effort for a model that reasons.
     expect(await livePair('c1')).toEqual({
@@ -141,16 +141,16 @@ describe('the live pair', () => {
 
   it('makes None for a model that does not reason or is unknown, and nothing without any model', async () => {
     fakeChrome({
-      'nb.settings': settings({ defaultModel: { providerId: 'o', model: 'gpt-4o' }, reasoning: 'high' }),
-      'nb.providers': PROVIDERS,
+      'wm.settings': settings({ defaultModel: { providerId: 'o', model: 'gpt-4o' }, reasoning: 'high' }),
+      'wm.providers': PROVIDERS,
     });
     expect((await livePair(null))?.reasoning).toBe('none');
     fakeChrome({
-      'nb.settings': settings({ defaultModel: { providerId: 'o', model: 'unknown-model' }, reasoning: 'high' }),
-      'nb.providers': PROVIDERS,
+      'wm.settings': settings({ defaultModel: { providerId: 'o', model: 'unknown-model' }, reasoning: 'high' }),
+      'wm.providers': PROVIDERS,
     });
     expect((await livePair(null))?.reasoning).toBe('none');
-    fakeChrome({ 'nb.settings': settings({ defaultModel: null }), 'nb.providers': [] });
+    fakeChrome({ 'wm.settings': settings({ defaultModel: null }), 'wm.providers': [] });
     expect(await livePair('c1')).toBeNull();
   });
 });
@@ -158,12 +158,12 @@ describe('the live pair', () => {
 describe('a model that is no longer configured', () => {
   it("falls back to the default model, then the first usable one, keeping the pair's effort", async () => {
     fakeChrome({
-      'nb.settings': settings({ defaultModel: { providerId: 'o', model: 'gpt-4o' }, reasoning: 'low' }),
-      'nb.providers': PROVIDERS,
+      'wm.settings': settings({ defaultModel: { providerId: 'o', model: 'gpt-4o' }, reasoning: 'low' }),
+      'wm.providers': PROVIDERS,
     });
     await setLive('c1', { model: { providerId: 'gone', model: 'x' }, reasoning: 'high' });
     expect(await livePair('c1')).toEqual({ model: { providerId: 'o', model: 'gpt-4o' }, reasoning: 'high' });
-    fakeChrome({ 'nb.settings': settings({ defaultModel: null, reasoning: 'medium' }), 'nb.providers': PROVIDERS });
+    fakeChrome({ 'wm.settings': settings({ defaultModel: null, reasoning: 'medium' }), 'wm.providers': PROVIDERS });
     expect(await livePair(null)).toEqual({
       model: { providerId: 'a', model: 'claude-sonnet-5-5' },
       reasoning: 'medium',

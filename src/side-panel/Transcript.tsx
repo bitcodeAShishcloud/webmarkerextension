@@ -141,7 +141,7 @@ export function Transcript({
           ) : null}
           {pending?.text ? (
             <li>
-              <div className="nb-answer">
+              <div className="wm-answer">
                 <Markdown text={pending.text} />
               </div>
             </li>
@@ -154,7 +154,7 @@ export function Transcript({
           type="button"
           aria-label={t('panel.jumpToLatest')}
           title={t('panel.jumpToLatest')}
-          className="absolute bottom-3 left-1/2 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-nb-border bg-nb-bg text-nb-muted shadow-pop transition-colors hover:bg-nb-surface hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent"
+          className="absolute bottom-3 left-1/2 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-wm-border bg-wm-bg text-wm-muted shadow-pop transition-colors hover:bg-wm-surface hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent"
           onClick={() => {
             const el = scroller.current;
             if (el) el.scrollTop = el.scrollHeight;
@@ -167,9 +167,9 @@ export function Transcript({
 }
 
 const action =
-  'rounded-md px-1.5 py-0.5 text-[11px] text-nb-muted transition-colors hover:bg-nb-surface hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent';
+  'rounded-md px-1.5 py-0.5 text-[11px] text-wm-muted transition-colors hover:bg-wm-surface hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent';
 const iconAction =
-  'flex size-6 items-center justify-center rounded-md text-nb-muted transition-colors hover:bg-nb-surface hover:text-nb-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-nb-accent';
+  'flex size-6 items-center justify-center rounded-md text-wm-muted transition-colors hover:bg-wm-surface hover:text-wm-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-wm-accent';
 
 /** The current time, every 30 seconds, for the times under the messages. */
 function useMinute(): number {
@@ -187,7 +187,7 @@ function Time({ at, now }: { at: string; now: number }) {
   const ms = Date.parse(at);
   if (!ms) return null;
   return (
-    <time dateTime={at} title={messageTimeFull(ms, language)} className="px-1 text-xs text-nb-muted">
+    <time dateTime={at} title={messageTimeFull(ms, language)} className="px-1 text-xs text-wm-muted">
       {messageTime(ms, now, language)}
     </time>
   );
@@ -257,7 +257,7 @@ function ItemView({
         ? 'text-red-700 dark:text-red-300'
         : item.tone === 'warn'
           ? 'text-amber-700 dark:text-amber-300'
-          : 'text-nb-muted';
+          : 'text-wm-muted';
     return (
       <p className={`text-xs ${tone}`}>
         {noticeText(item.text)}
@@ -291,10 +291,10 @@ const NOTICE_KEYS = (Object.keys(en) as MessageKey[]).filter(k => k.startsWith('
 function SavedFile({ name, downloadId, bytes }: { name: string; downloadId: number; bytes: number }) {
   const granted = useGrantedPermissions();
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-nb-border bg-nb-bg px-2.5 py-1.5 text-xs shadow-sm">
-      <FileIcon size={14} className="text-nb-link" />
+    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-wm-border bg-wm-bg px-2.5 py-1.5 text-xs shadow-sm">
+      <FileIcon size={14} className="text-wm-link" />
       <span>{t('download.saved', { name })}</span>
-      <span className="text-nb-muted">{bytes.toLocaleString()} B</span>
+      <span className="text-wm-muted">{bytes.toLocaleString()} B</span>
       {granted?.['downloads.open'] && granted.downloads ? (
         <>
           <button type="button" className={action} onClick={() => void chrome.downloads.open(downloadId)}>
@@ -342,7 +342,7 @@ function UserMessage({
           value={value}
           onChange={e => setValue(e.target.value)}
           rows={3}
-          className="rounded-2xl border border-nb-border bg-nb-bg px-3.5 py-2 text-[15px] focus:border-nb-accent focus:outline-none focus:ring-2 focus:ring-nb-accent/25"
+          className="rounded-2xl border border-wm-border bg-wm-bg px-3.5 py-2 text-[15px] focus:border-wm-accent focus:outline-none focus:ring-2 focus:ring-wm-accent/25"
         />
         <div className="flex justify-end gap-1">
           <button type="button" className={action} onClick={() => setEditing(false)}>
@@ -358,12 +358,12 @@ function UserMessage({
   return (
     <div className="group relative ml-8 flex flex-col items-end">
       <div
-        className="flex max-w-full flex-col gap-1 whitespace-pre-wrap break-words rounded-2xl bg-nb-surface px-3.5 py-2 text-[15px] leading-normal"
+        className="flex max-w-full flex-col gap-1 whitespace-pre-wrap break-words rounded-2xl bg-wm-surface px-3.5 py-2 text-[15px] leading-normal"
         data-role="user">
         {(quotes ?? []).map((q, i) => (
-          <blockquote key={i} className="border-l-2 border-nb-sky pl-2 text-xs">
+          <blockquote key={i} className="border-l-2 border-wm-sky pl-2 text-xs">
             <span className="line-clamp-3 italic">“{q.text}”</span>
-            <span className="block truncate text-nb-muted">{q.title || q.url}</span>
+            <span className="block truncate text-wm-muted">{q.title || q.url}</span>
           </blockquote>
         ))}
         {text}
@@ -436,12 +436,12 @@ function RunView({
       {replies.map(r =>
         streaming?.id === r.id ? (
           streaming.text ? (
-            <div key={r.id} className="nb-answer">
+            <div key={r.id} className="wm-answer">
               <Markdown text={streaming.text} />
             </div>
           ) : null
         ) : r.text ? (
-          <div key={r.id} className="nb-answer">
+          <div key={r.id} className="wm-answer">
             <Markdown text={r.text} />
           </div>
         ) : null,

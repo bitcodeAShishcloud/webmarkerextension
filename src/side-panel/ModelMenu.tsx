@@ -93,7 +93,7 @@ export function ModelMenu({
         aria-expanded={open}
         data-label={t('composer.model')}
         data-value={model ? valueOf(model) : ''}
-        className="flex min-w-0 items-center gap-1 rounded-full border border-transparent px-2 py-1 text-xs text-nb-muted hover:border-nb-border hover:text-nb-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-nb-accent/40 disabled:hover:border-transparent disabled:hover:text-nb-muted"
+        className="flex min-w-0 items-center gap-1 rounded-full border border-transparent px-2 py-1 text-xs text-wm-muted hover:border-wm-border hover:text-wm-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-wm-accent/40 disabled:hover:border-transparent disabled:hover:text-wm-muted"
         onClick={() => setOpen(o => !o)}>
         <span className="truncate">{label}</span>
         {/* In a narrow panel the effort goes first, then the name is cut. */}
@@ -132,7 +132,7 @@ export function ModelMenu({
               items[(at + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length]?.focus();
             }
           }}
-          className="absolute bottom-11 left-2 z-10 flex w-64 max-w-[calc(100%-1rem)] flex-col rounded-xl border border-nb-border bg-nb-bg p-1 text-xs shadow-pop">
+          className="absolute bottom-11 left-2 z-10 flex w-64 max-w-[calc(100%-1rem)] flex-col rounded-xl border border-wm-border bg-wm-bg p-1 text-xs shadow-pop">
           <div className="flex max-h-60 flex-col overflow-y-auto">
             {models.map(m => (
               <button
@@ -143,13 +143,13 @@ export function ModelMenu({
                 // One Tab stop for the list, so Tab goes on to the effort row; the arrow keys move within it.
                 tabIndex={sameRef(model, m.ref) || (!chosen && m === models[0]) ? 0 : -1}
                 data-value={valueOf(m.ref)}
-                className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-left hover:bg-nb-surface focus-visible:bg-nb-surface focus-visible:outline-none"
+                className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-left hover:bg-wm-surface focus-visible:bg-wm-surface focus-visible:outline-none"
                 onClick={() => {
                   close();
                   if (!sameRef(model, m.ref)) onModel(m.ref);
                 }}>
-                <span className="min-w-0 flex-1 truncate text-nb-fg">{m.label}</span>
-                <CheckIcon size={14} className={sameRef(model, m.ref) ? 'text-nb-link' : 'invisible'} />
+                <span className="min-w-0 flex-1 truncate text-wm-fg">{m.label}</span>
+                <CheckIcon size={14} className={sameRef(model, m.ref) ? 'text-wm-link' : 'invisible'} />
               </button>
             ))}
           </div>
@@ -174,11 +174,11 @@ function EffortRow({
   onReasoning: (reasoning: ReasoningEffort) => void;
 }) {
   return (
-    <div className="mt-1 flex flex-col gap-1.5 border-t border-nb-border px-3 pb-1.5 pt-2">
-      <span id="nb-reasoning-label" className="text-nb-muted">
+    <div className="mt-1 flex flex-col gap-1.5 border-t border-wm-border px-3 pb-1.5 pt-2">
+      <span id="wm-reasoning-label" className="text-wm-muted">
         {t('composer.reasoning')}
       </span>
-      <div role="radiogroup" aria-labelledby="nb-reasoning-label" className="flex flex-wrap gap-1">
+      <div role="radiogroup" aria-labelledby="wm-reasoning-label" className="flex flex-wrap gap-1">
         {row.pills.map(p => (
           <button
             key={p}
@@ -202,7 +202,7 @@ function EffortRow({
               onReasoning(next);
               setTimeout(() => group?.querySelector<HTMLElement>(`[data-value="${next}"]`)?.focus());
             }}
-            className={`flex-1 whitespace-nowrap rounded-full border px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-nb-accent/40 ${p === row.shown ? 'border-nb-accent bg-nb-accent/10 font-medium text-nb-fg' : 'border-nb-border text-nb-muted hover:text-nb-fg'}`}
+            className={`flex-1 whitespace-nowrap rounded-full border px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-wm-accent/40 ${p === row.shown ? 'border-wm-accent bg-wm-accent/10 font-medium text-wm-fg' : 'border-wm-border text-wm-muted hover:text-wm-fg'}`}
             onClick={() => {
               if (p !== value) onReasoning(p);
             }}>
@@ -210,7 +210,7 @@ function EffortRow({
           </button>
         ))}
       </div>
-      {running ? <span className="text-nb-muted">{t('composer.reasoningNextRun')}</span> : null}
+      {running ? <span className="text-wm-muted">{t('composer.reasoningNextRun')}</span> : null}
     </div>
   );
 }
